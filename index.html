@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chuba Aniwetalu Ogugua</title>
+<meta name="description" content="Chuba Aniwetalu Ogugua, programmer and data analyst. Projects include Kambili, a support app for bereaved parents, and Uber trips in New York with a 2027 forecast.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f5f1ea);--mute:light-dark(#5c5a57,#aaa6a0);--rule:light-dark(#dcdad6,#33322f);--soft:light-dark(#f1efeb,#1c1b1a);--hot:light-dark(#d93d16,#ff6a45);--grey:light-dark(#8b8884,#8f8b86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:16px;max-width:24ch}h3{font-size:22px;margin-bottom:8px;line-height:1.2}
+p{margin:0 0 14px;max-width:64ch}a{color:inherit;text-underline-offset:3px}a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(44px,6vw,80px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.soft{background:var(--soft)}.dark{background:#111;color:#f5f1ea}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);align-items:start}.two.l{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}svg{display:block;width:100%;overflow:visible}svg text{font:13px Archivo,Arial,sans-serif;fill:var(--mute)}.scroll,pre{overflow-x:auto}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) 84px;gap:12px;align-items:center;margin-bottom:10px;font-size:16px}.row i{display:block;height:24px;background:var(--grey)}.row.top i{background:var(--hot)}.row b{text-align:right}
+@media(max-width:820px){.two,.two.l{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#111;color:#f5f1ea;padding:0 max(5vw,16px)}nav .in{display:flex;justify-content:space-between;gap:20px;align-items:center}nav b{white-space:nowrap}nav div div{display:flex}nav a{text-decoration:none;padding:12px 10px;min-height:44px;font-size:16px}nav a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden}.map{position:absolute;inset:0 0 0 auto;width:min(72%,1080px);background:url(map.webp) 18% 22%/cover}.map::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111 0,#1110 36%)}
+.hero .in{position:relative;min-height:min(600px,80vh);display:flex;flex-direction:column;justify-content:space-between;gap:40px}.hero h1{max-width:10ch}.hero p{font-size:19px;max-width:34ch;margin-top:18px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#ff6a45;color:#111;font-weight:700;text-decoration:none;margin-top:10px}
+.alt{background:none;color:#f5f1ea;box-shadow:inset 0 0 0 2px #f5f1ea;margin-left:6px}.cap{font-size:14px!important;color:#c9c4bb;max-width:46ch!important;margin:0}
+@media(max-width:820px){nav b{display:none}nav a{padding-inline:0 16px}.map{position:relative;width:auto;height:70vw;max-height:420px;background-position:14% 20%}.map::after{background:linear-gradient(0deg,#111 0,#1110 30%)}.hero .in{min-height:0;gap:26px}.hero .band{padding-top:20px}}
+</style>
+<nav><div class="in"><b>Chuba Aniwetalu Ogugua</b><div><a href="#work">Work</a><a href="#code">Code</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+<header class="hero dark"><div class="map" role="img" aria-label="Map of New York made of Uber pickup points, brightest in Manhattan"></div>
+<div class="band"><div class="in"><div><h1>Chuba Aniwetalu Ogugua</h1><p>Programmer and data analyst. I turn large, raw datasets into clear answers people can act on.</p><a class="go" href="#work">See my work</a> <a class="go alt" href="#contact">Contact me</a></div>
+<p class="cap">The picture is data: 4.5 million Uber pickups in New York, from the Uber project below.</p></div></div></header>
+
+<style>.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:34px 0 0}.facts div{border-top:4px solid var(--ink);padding-top:12px}.facts dt{font-size:15px;color:var(--mute)}.facts dd{margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:800;font-stretch:112%;line-height:1.15}@media(max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<style>.kam{align-items:center}.kam img{max-width:340px;margin:auto;border-radius:28px;border:1px solid var(--rule);background:#fbf9f4}.kam .steps{grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 0}@media(max-width:520px){.kam .steps{grid-template-columns:minmax(0,1fr);gap:22px}}</style>
+<main><section class="band" id="work"><div class="in two l kam"><img src="kambili.webp" width="780" height="1505" alt="Kambili welcome screen: a night sky with a moon and butterfly, and a list of what the app offers">
+<div><h2>Kambili: a support app for parents whose baby has died</h2>
+<p>I founded and created Kambili to support parents after miscarriage, stillbirth or any pregnancy loss. It is free, has no adverts and needs no account.</p>
+<div class="steps"><div><h3>Help by country</h3><p>Parents can find helplines and charities where they live, and reach crisis lines quickly.</p></div>
+<div><h3>A guide for the weeks ahead</h3><p>Gentle information on what to expect, for mothers, partners, family and friends.</p></div>
+<div><h3>A private memory box</h3><p>A place for photos, letters, journal entries and dates to remember.</p></div>
+<div><h3>Private by design</h3><p>There is no tracking. Journals, letters and photos stay on the parent's own phone.</p></div></div><a class="go" style="margin-top:30px" href="https://kambili-app.tiiny.site" target="_blank" rel="noopener">Open Kambili</a></div></div></section>
+<section class="band soft" id="uber"><div class="in"><h2>Uber trips in New York: from raw records to a 2027 forecast</h2>
+<p>Ride-hailing companies need drivers in the right place at the right time. This project asks what trip records can say about when demand peaks, where it gathers, what drives it, and how many trips to expect next.</p>
+<p>It has two parts: the original research project, and the 2027 forecast that grew out of it.</p>
+<dl class="facts"><div><dt>Pickups analysed</dt><dd>4,534,327</dd></div><div><dt>Prediction models compared</dt><dd>4</dd></div><div><dt>Best average error</dt><dd>7.9%</dd></div><div><dt>Trips forecast for 2027</dt><dd>191 million</dd></div></dl></div></section>
+
+<style>.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,4vw,48px);margin-top:10px}.steps p{font-size:16px;color:var(--mute);margin:0}@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+pre{background:#111;color:#f5f1ea;padding:20px;margin:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}figure{margin:0}img{display:block;width:100%;height:auto;background:#000}.ach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,72px);margin-top:28px}.ach>div{border-top:1px solid var(--ink);padding-top:14px}.ach p{margin:0;color:var(--mute);font-size:16px}@media(max-width:700px){.ach{grid-template-columns:minmax(0,1fr)}}figcaption{font-weight:700;margin-bottom:10px}</style>
+<section class="band"><div class="in"><h2>What I achieved</h2>
+<p>This was my individual final-year project for a BSc (Hons) in Computing for Business at the University of East London, submitted and defended in May 2025. I took it from the first question to a finished report, with working code and a dashboard behind it.</p>
+<div class="ach">
+<div><h3>Set out a clear plan</h3><p>I wrote seven research questions and matching objectives. They covered data quality, patterns in time and place, prediction, clustering, dashboards and advice for managers.</p></div>
+<div><h3>Found a gap in earlier research</h3><p>I reviewed work on the sharing economy, big data and decision-making, including nine earlier studies of ride-hailing. Few were written for managers, few followed trips over time, and most relied on one tool. I set out to fill those gaps.</p></div>
+<div><h3>Prepared 4.5 million records</h3><p>I joined six monthly files, checked every column for missing values and found none, and matched base codes to their names. I then created ten new fields, such as season, weekday and period of day. A second dataset added daily trips and active vehicles for six bases.</p></div>
+<div><h3>Showed when people ride</h3><p>I compared trips by month, quarter, season, weekday and hour. Trips rose every month from April to September, weekdays were busier than weekends, and evenings were the busiest part of the day.</p></div>
+<div><h3>Mapped where they ride</h3><p>I built pickup maps in Python and R, then used K-means clustering to sort every pickup into five areas. Manhattan stood out clearly.</p></div>
+<div><h3>Built and compared four models</h3><p>I trained linear regression, decision tree, random forest and XGBoost models to predict daily trips. I judged them on four measures of accuracy. The best were out by about 8% on average.</p></div>
+<div><h3>Made a Power BI dashboard</h3><p>It puts monthly, weekly and hourly trips, bases and active vehicles on one screen. A month filter lets managers look at any period without touching the code.</p></div>
+<div><h3>Turned results into advice</h3><p>I finished with three recommendations for Uber's managers, and was open about the limits. The data covers only New York and has no fares, costs or driver pay.</p></div></div>
+<div style="background:var(--ink);color:var(--bg);padding:24px;margin-top:44px"><h3>My role</h3><p style="margin:0;max-width:80ch">I submitted and defended the original project for my degree. In December 2026 I came back to it. The analysis was corrected and extended with a 2027 forecast, and I ran the full notebook again myself in Google Colab, on all 4.5 million pickups.</p></div>
+<figure style="margin-top:44px"><figcaption>Four charts from my Power BI dashboard</figcaption><img src="dashboard.webp" width="1020" height="434" alt="Dashboard charts of hourly trips, weekly trips, the monthly trend from April to September, and the hourly trend"></figure>
+<div class="two" style="margin-top:44px"><figure><figcaption>Grouping hours into periods of the day</figcaption><pre>def time_of_day_data(hour):
+  if 5 &lt;= hour &lt; 12:
+    return 'Morning'
+  elif 12 &lt;= hour &lt; 17:
+    return 'Afternoon'
+  elif 17 &lt;= hour &lt; 21:
+    return 'Evening'
+  else:
+    return 'Night'
+
+df['PeriodOfDay'] = (
+  df['Date/Time'].dt.hour
+  .apply(time_of_day_data))</pre></figure>
+<figure><figcaption>Finding the pickup clusters</figcaption><pre>location_clus = df[['Lat', 'Lon']]
+
+kmeans = KMeans(
+  n_clusters = 5,
+  random_state = 0)
+kmeans.fit(location_clus)
+
+centroids = kmeans.cluster_centers_
+clocation = pd.DataFrame(
+  centroids,
+  columns = ['Latitude', 'Longitude'])
+
+df['Clusters'] = kmeans.labels_</pre></figure></div></div></section>
+
+<style>.hm{display:grid;grid-template-columns:38px repeat(24,minmax(0,1fr));gap:2px;font-size:13px;color:var(--mute);align-items:center}.hm i{display:block;height:clamp(24px,3.6vw,38px);background:var(--hot)}.hm span{grid-column:span 6}</style>
+<section class="band"><div class="in two l"><div><h2>Demand peaks at 5pm on Thursdays</h2>
+<p>An average Thursday sees 2,181 pickups between 5pm and 6pm. Weekday mornings have a smaller peak at 7am.</p><p>Weekends run on a different clock. Saturday stays busy until midnight, and the early hours of Sunday are the busiest of any night.</p><p>Over the whole day, the average weekday is about 19% busier than the average weekend day.</p></div>
+<div><div class="hm" id="hm" role="img" aria-label="Heatmap of average pickups by weekday and hour, strongest on weekday evenings"></div><p class="note">Average pickups per hour, April to September 2014. Stronger colour means more pickups.</p></div></div></section>
+
+<section class="band soft"><div class="in two"><div><h2>Pickups grew 82% in six months</h2><div id="mo"></div><p class="note">Pickups per month, 2014. September was the busiest month on record in the data.</p></div>
+<div><h2>Three bases handled 90% of them</h2><div id="ba"></div><p class="note">Pickups by dispatching base, April to September 2014.</p></div></div></section>
+
+<style>.city{position:relative;aspect-ratio:1600/1500;background:#111 url(map.webp) center/cover}.city::before{content:"";position:absolute;inset:0;background:#1118}.city div{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#ff6a45;border:3px solid #111}.city span{position:absolute;left:22px;top:-9px;white-space:nowrap;color:#fff;font-size:14px;line-height:1.2;font-weight:700;text-shadow:0 0 6px #000,0 0 3px #000}</style>
+<section class="band"><div class="in two"><div class="city" role="img" aria-label="Map of New York with four cluster centres marked: Midtown, Lower Manhattan, LaGuardia and the Bronx, and JFK"><div style="left:25.7%;top:29.5%"><span>Midtown 47%</span></div><div style="left:20.3%;top:49.8%"><span>Lower Manhattan 44%</span></div><div style="left:53.8%;top:15.1%"><span>LaGuardia, Bronx 6%</span></div><div style="left:85.1%;top:75.2%"><span style="left:auto;right:22px">JFK 3%</span></div></div>
+<div><h2>91% of pickups fall in two clusters</h2><p>K-means grouped every pickup into five areas by latitude and longitude. The map marks the centre of each one and its share of pickups. The fifth, on Long Island, is off the map and holds 0.3%.</p>
+<p>For a manager, that says where cars matter most. It also shows the airports as separate markets worth planning for on their own.</p><p class="note">Names describe the area around each cluster centre. Clusters cover wider areas than their names suggest. Lower Manhattan, for example, also takes in much of Brooklyn.</p></div></div></section>
+
+<style>table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--mute);font-weight:500;vertical-align:bottom}.best{color:var(--hot);font-weight:800}@media(max-width:600px){table{font-size:14px}th,td{padding-inline:4px}}</style>
+<section class="band soft"><div class="in two"><div><h2>More active cars, more trips</h2><svg id="sc" height="340" role="img" aria-label="Scatter plot of active vehicles against trips for each base and day, rising in a near straight line"></svg><p class="note">Each dot is one base on one day, January to February 2015. The correlation is 0.98. The separate group on the right is the Danach-NY base. This shows the two move together, not that adding cars creates trips.</p></div>
+<div><h2>XGBoost and Random Forest predict trips best</h2><p>All four models were trained on 283 records and tested on 71 they had never seen.</p>
+<table><thead><tr><th>Model</th><th>R²</th><th>Average error, trips</th><th>Average error, %</th></tr></thead><tbody><tr><td>XGBoost</td><td>0.980</td><td class="best">925</td><td class="best">7.9</td></tr><tr><td>Random Forest</td><td class="best">0.982</td><td>965</td><td>9.0</td></tr><tr><td>Decision Tree</td><td>0.948</td><td>1,685</td><td>16.1</td></tr><tr><td>Linear regression</td><td>0.981</td><td>1,042</td><td>19.7</td></tr></tbody></table>
+<p class="note">Best result in each column is highlighted. Linear regression looks strong on R² but misses badly on small bases, which is why I compared several measures.</p></div></div></section>
+
+<style>.ctl{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin:20px 0 26px}.ctl label{font-weight:700}.ctl input{flex:1 1 220px;max-width:420px;height:44px;accent-color:var(--hot)}.out{font-size:clamp(26px,3.4vw,36px);font-weight:800;font-stretch:112%;line-height:1.15}</style>
+<section class="band dark" id="why"><div class="in two"><h2 style="font-size:clamp(32px,4.6vw,48px);margin:0">Because of that, I decided to forecast 2027</h2><div>
+<p>My project showed trips climbing every month, and that demand follows clear patterns. But it only looked back. My models could estimate a day's trips from the number of active cars. They couldn't say what would happen next.</p>
+<p>Forecasting future demand was one of my original objectives, and my conclusion named it as the next step for research. So I took that step and asked a new question: how many Uber trips will New York see in each month of 2027?</p>
+<p>Six months of 2014 data can't support a forecast that far ahead. I needed newer evidence, so this part uses official New York trip records up to 2026.</p></div></div></section>
+<section class="band"><div class="in"><h2>2027: about 191 million trips, up 3%</h2>
+<p>December should be the busiest month and August the quietest. Move the slider to see other growth rates.</p>
+<div class="ctl"><label for="g">Growth on 2026: <span id="gv">3%</span></label><input type="range" id="g" min="-4" max="10" step="0.5" value="3"><div class="out" id="tot" aria-live="polite">191.0 million trips</div></div>
+<svg id="fc" height="360" role="img" aria-label="Line chart of forecast Uber trips per day in 2027 against 2026, by month"></svg>
+<p class="note">Thousand Uber trips per day in New York City. The axis starts at 420. Solid line: 2027 forecast. Dashed line: 2026, with November and December estimated. Shading: 5.5% either side of the forecast.</p>
+<div class="steps" style="margin-top:36px"><div><h3>Tested on the past</h3><p>“Last year plus 3%” had the lowest average monthly error of four simple rules, at 2.2%. The 3% was chosen after seeing those results, so the real error could be larger.</p></div>
+<div><h3>Cross-checked</h3><p>The forecast runs separately in Python and R, and both give 191.0 million.</p></div><div><h3>Assumptions</h3><p>Uber is taken as 72% of combined Uber and Lyft trips, its recent average. Some late 2026 figures are estimates. Fare rises, recession and robotaxis aren't modelled.</p></div></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><figure><figcaption>The forecast as a Power BI dashboard</figcaption><img src="forecast-dashboard.webp" width="1600" height="937" style="background:#f4f4f2" alt="Dashboard preview with total trips, change on 2026, likely range, busiest and quietest months, a month filter, a forecast line chart and monthly totals"></figure></div></section>
+<section class="band soft"><div class="in"><h2>My recommendations, and what comes next</h2><div class="two"><div><h3>For Uber's managers</h3><p>Promote events and things to do in areas with fewer trips, to encourage more people to travel there.</p><p>Put more vehicles in the busiest clusters, where most passengers are looking for a ride.</p><p>Raise driver incentives, so more drivers are on the road when demand is high.</p></div>
+<div><h3>For the analysis</h3><p>Check the 82,581 repeated rows in the pickup data, since some may be real trips logged in the same minute.</p><p>Add weather, public holidays and events, which likely explain part of the daily swings.</p><p>Compare the forecast with a seasonal time series model.</p></div></div></div></section>
+
+<style>.gh{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--hot);color:var(--bg);font-weight:700;text-decoration:none}details{border-top:1px solid var(--ink)}summary{cursor:pointer;min-height:52px;padding:14px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}summary::before{content:"+";font-weight:400;width:12px}details[open] summary::before{content:"\2212"}summary span{flex:none;margin-left:auto;font-weight:400;color:var(--mute);font-size:15px;white-space:nowrap}details pre{max-height:460px;overflow:auto;margin-bottom:20px}button{font:700 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);border:0;margin-bottom:10px;cursor:pointer}summary:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid var(--hot);outline-offset:2px}</style>
+<section class="band" id="code"><div class="in"><h2>Read the code</h2><p>Open any file to read it here, or get everything from GitHub, including the Power BI dashboards.</p>
+<div class="two" style="margin-top:28px"><div><h3>Original project</h3><p class="note" style="margin:0 0 14px">Analysis, maps, clustering and models. Corrected and rerun in December 2026</p><p style="margin:0 0 18px"><a class="gh" href="https://github.com/chubaogugua/uber-trips-analysis-nyc">View on GitHub</a></p><details><summary>Python: full notebook code<span>1118 lines</span></summary><button type="button" data-c="op">Copy code</button><pre id="op" tabindex="0"># ------------------------------------------------------------
+# Uber Data Analysis and Visualization
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Install the libraries not already available
+# ------------------------------------------------------------
+
+# Check the current version of sklearn
+import sklearn
+sklearn.__version__
+
+# Uninstall the current version of scikit-learn
+# as it is not yet compatible with XGBoost algorithm
+# After doing this, we restart the session
+!pip uninstall scikit-learn==1.6.0 --yes
+
+# Install a lower version of sklearn
+# Doing this allows us to work with XGBoost algorithm
+!pip3 install scikit-learn==1.5.2
+
+# Check the version again
+import sklearn
+sklearn.__version__
+
+!pip install basemap
+
+!pip install yellowbrick
+
+!pip install folium
+
+
+# ------------------------------------------------------------
+# Import the libraries to use
+# ------------------------------------------------------------
+
+# Libraries for data manipulation
+import pandas as pd
+import numpy as np
+import io
+import zipfile
+
+# Library for data visualization
+import matplotlib.pyplot as plt
+from mpl_toolkits.basemap import Basemap
+from matplotlib import cm
+import seaborn as sns
+import folium
+from sklearn import tree
+
+# Library for interactive visualization
+%matplotlib inline
+
+# Enable display of all rows and all columns
+pd.set_option(&quot;display.max_rows&quot;, None)
+pd.set_option(&quot;display.max_columns&quot;, None)
+
+# Set the font size, font weight, and dpi of the figures
+plt.rcParams[&#x27;figure.figsize&#x27;] = 10,6
+plt.rcParams[&#x27;font.size&#x27;] = 10
+plt.rcParams[&#x27;font.weight&#x27;] = &#x27;bold&#x27;
+plt.rcParams[&#x27;figure.dpi&#x27;] = 100
+
+# Library for suppressing warnings
+import warnings
+warnings.filterwarnings(&quot;ignore&quot;)
+
+#Import the function to split the data
+from sklearn.model_selection import train_test_split
+
+# Libraries to build models
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.cluster import KMeans
+from xgboost import XGBRegressor
+from yellowbrick.cluster import KElbowVisualizer
+
+# Libraries for different metric scores
+from sklearn.metrics import mean_squared_error
+from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import mean_absolute_percentage_error
+from sklearn.metrics import r2_score
+from math import sqrt
+
+
+# ------------------------------------------------------------
+# Bring the data into the Google Colab Environment
+# ------------------------------------------------------------
+
+# Download the data straight from FiveThirtyEight&#x27;s GitHub page
+import io, zipfile, urllib.request
+
+base = &quot;https://raw.githubusercontent.com/fivethirtyeight/uber-tlc-foil-response/master/&quot;
+uploaded = {}
+for m in [&quot;apr&quot;, &quot;may&quot;, &quot;jun&quot;, &quot;jul&quot;, &quot;aug&quot;, &quot;sep&quot;]:
+  name = f&quot;uber-raw-data-{m}14.csv&quot;
+  data = urllib.request.urlopen(base + &quot;uber-trip-data/&quot; + name).read()
+  buffer = io.BytesIO()
+  with zipfile.ZipFile(buffer, &quot;w&quot;) as z:
+    z.writestr(name, data)
+  uploaded[name + &quot;.zip&quot;] = buffer.getvalue()
+name = &quot;Uber-Jan-Feb-FOIL.csv&quot;
+uploaded[name] = urllib.request.urlopen(base + name).read()
+print(len(uploaded), &quot;files ready&quot;)
+
+
+# ------------------------------------------------------------
+# Import the Uber data
+# ------------------------------------------------------------
+
+# Import the monthly Uber zipped datasets
+with zipfile.ZipFile(io.BytesIO(uploaded[r&#x27;uber-raw-data-apr14.csv.zip&#x27;])) as z:
+  with z.open(z.namelist()[0]) as f:
+    apr = pd.read_csv(f, encoding=&#x27;latin-1&#x27;)
+
+
+with zipfile.ZipFile(io.BytesIO(uploaded[r&#x27;uber-raw-data-may14.csv.zip&#x27;])) as z:
+  with z.open(z.namelist()[0]) as f:
+    may = pd.read_csv(f, encoding=&#x27;latin-1&#x27;)
+
+with zipfile.ZipFile(io.BytesIO(uploaded[r&#x27;uber-raw-data-jun14.csv.zip&#x27;])) as z:
+  with z.open(z.namelist()[0]) as f:
+    june = pd.read_csv(f, encoding=&#x27;latin-1&#x27;)
+
+
+with zipfile.ZipFile(io.BytesIO(uploaded[r&#x27;uber-raw-data-jul14.csv.zip&#x27;])) as z:
+  with z.open(z.namelist()[0]) as f:
+    july = pd.read_csv(f, encoding=&#x27;latin-1&#x27;)
+
+with zipfile.ZipFile(io.BytesIO(uploaded[r&#x27;uber-raw-data-aug14.csv.zip&#x27;])) as z:
+  with z.open(z.namelist()[0]) as f:
+    aug = pd.read_csv(f, encoding=&#x27;latin-1&#x27;)
+
+with zipfile.ZipFile(io.BytesIO(uploaded[r&#x27;uber-raw-data-sep14.csv.zip&#x27;])) as z:
+  with z.open(z.namelist()[0]) as f:
+    sep = pd.read_csv(f, encoding=&#x27;latin-1&#x27;)
+
+# Import the Uber FOIL data
+uber_foil = pd.read_csv(io.BytesIO(uploaded[&#x27;Uber-Jan-Feb-FOIL.csv&#x27;]))
+
+
+# ------------------------------------------------------------
+# Data Overview
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Check the number of rows and columns of each dataset
+# ------------------------------------------------------------
+
+apr.shape
+
+may.shape
+
+june.shape
+
+july.shape
+
+aug.shape
+
+sep.shape
+
+uber_foil.shape
+
+
+# ------------------------------------------------------------
+# Append the April to September datasets
+# ------------------------------------------------------------
+
+# Append the monthly data row-wise into a single DataFrame
+uber = pd.concat([apr, may, june, july, aug, sep])
+
+# Get the first few rows of the data
+uber.head()
+
+# Get the last few rows of the data
+uber.tail()
+
+# Check the shape of the uber data
+uber.shape
+
+# Count exact repeat rows. They are kept, because some may be
+# real trips logged in the same minute at the same place
+uber.duplicated().sum()
+
+# Get information about the uber data
+uber.info()
+
+# Get the column names of the uber data
+uber.columns.values.tolist()
+
+# Check the unique bases in the uber data
+uber[&#x27;Base&#x27;].unique().tolist()
+
+# Check the unique number of bases in the uber data
+uber[&quot;Base&quot;].nunique()
+
+# Get the first few columns of the uber_foil data
+uber_foil.head()
+
+# Get the last few rows of the uber_foil data
+uber_foil.tail()
+
+# Get the shape of the uber_foil data
+uber_foil.shape
+
+# Get information about the uber_foil data
+uber_foil.info()
+
+# Get the column names of the uber_foil data
+uber_foil.columns.values.tolist()
+
+# Check the unique dispatching base number data in the uber_foil data
+uber_foil[&quot;dispatching_base_number&quot;].unique().tolist()
+
+
+# ------------------------------------------------------------
+# Data Cleaning and Preprocessing
+# ------------------------------------------------------------
+
+# Create a copy of the uber data
+df = uber.copy()
+
+# Check for missing values in the uber data
+df.isnull().sum()
+
+# Express the missing values as percentage of the total rows in df
+df.isnull().sum()/len(df)*100
+
+# Create a copy of the uber foil data
+data = uber_foil.copy()
+
+# Check for missing values in the uber_foil data
+data.isnull().sum()
+
+# Express the missing values as percentage of the total rows in data
+data.isnull().sum()/len(df)*100
+
+
+# ------------------------------------------------------------
+# Add the Base names supplied to the Uber data as a new column
+# ------------------------------------------------------------
+
+# Check the number of unique Bases in df
+df[&quot;Base&quot;].nunique()
+
+# Check the unique Bases in df
+df[&quot;Base&quot;].unique().tolist()
+
+# Create a list of the Base codes and the Base names in df
+conditions = [df[&quot;Base&quot;]==&quot;B02512&quot;,
+              df[&quot;Base&quot;]==&quot;B02598&quot;,
+              df[&quot;Base&quot;]==&quot;B02617&quot;,
+              df[&quot;Base&quot;]==&quot;B02682&quot;,
+              df[&quot;Base&quot;]==&quot;B02764&quot;
+              ]
+choices = [&quot;Unter&quot;, &quot;Hinter&quot;,&quot;Weiter&quot;,
+           &quot;Schmecken&quot;,&quot;Danach-NY&quot;]
+
+# Create the Base_name column for df
+df[&quot;BaseName&quot;] = np.select(conditions,choices, default = &quot;Unknown&quot;)
+
+# Check the unique base names in df
+df[&quot;BaseName&quot;].unique().tolist()
+
+# Check the unique number of base names in the uber data
+df[&quot;BaseName&quot;].nunique()
+
+# Check the information about df
+# to ensure the new column is added
+df.info()
+
+# Check the first few rows
+df.head(10)
+
+# Check the last few rows
+df.tail(10)
+
+
+# ------------------------------------------------------------
+# Create new columns from existing ones
+# ------------------------------------------------------------
+
+# Convert the Date/Time column properly to datetime in df
+df[&quot;Date/Time&quot;] = pd.to_datetime(df[&quot;Date/Time&quot;])
+
+# Check to confirm it is Date/Time is of datetetime type
+df.info()
+
+# Spit the Date/Time column into two separate columns:Date and Time
+df[&quot;Date&quot;] = df[&quot;Date/Time&quot;].dt.date
+df[&quot;Time&quot;] = df[&quot;Date/Time&quot;].dt.time
+
+# Get information about df
+df.info()
+
+# Get information about data
+data.info()
+
+# Extract Month column from df
+df[&quot;Month&quot;] = pd.to_datetime(df[&quot;Date&quot;]).dt.month
+
+# Extract Day coumn from df
+df[&quot;Day&quot;] = pd.to_datetime(df[&quot;Date&quot;]).dt.day
+
+# Extract Quarter column from df
+df[&quot;Quarter&quot;] = pd.to_datetime(df[&quot;Date&quot;]).dt.quarter
+
+# Extract DayofWeekName from df
+df[&quot;DayOfWeek&quot;] = pd.to_datetime(df[&quot;Date&quot;],
+                                     dayfirst= True).dt.day_name()
+
+# Define a function to create weekdayorweekend using df
+def week_data(df):
+  if(df[&quot;DayOfWeek&quot;] == &#x27;Saturday&#x27;):
+    return &#x27;Weekend&#x27;
+  elif(df[&quot;DayOfWeek&quot;] == &#x27;Sunday&#x27;):
+    return &#x27;Weekend&#x27;
+  else:
+    return &#x27;Weekday&#x27;
+
+# Create the WeekdayOrWeekend column in df
+df[&quot;WeekdayOrWeekend&quot;] = df.apply(week_data,axis = 1)
+
+def get_season(month):
+    if month in [12, 1, 2]:
+        return &#x27;Winter&#x27;
+    elif month in [3, 4, 5]:
+        return &#x27;Spring&#x27;
+    elif month in [6, 7, 8]:
+        return &#x27;Summer&#x27;
+    else:
+        return &#x27;Fall&#x27;
+
+# Create the season column in df
+df[&#x27;Season&#x27;] = df[&#x27;Date/Time&#x27;].dt.month.apply(get_season)
+
+# Get the hour, minute and second from the Time
+# column in df
+df[[&#x27;Hour&#x27;,&#x27;Minute&#x27;,&#x27;Second&#x27;]] = df[&#x27;Time&#x27;].astype(str).str.split(&#x27;:&#x27;,expand = True)
+
+# Define a function to create period of time
+def time_of_day_data(hour):
+  if 5 &lt;= hour &lt; 12:
+    return &#x27;Morning&#x27;
+  elif 12 &lt;= hour &lt; 17:
+    return &#x27;Afternoon&#x27;
+  elif 17 &lt;= hour &lt; 21:
+    return &#x27;Evening&#x27;
+  else:
+    return &#x27;Night&#x27;
+
+# Create the PeriodOfDay column
+df[&#x27;PeriodOfDay&#x27;] = df[&#x27;Date/Time&#x27;].dt.hour.apply(time_of_day_data)
+
+# Convert the Hour, Minute, and Second columns to
+# numeric type for df
+
+for col in [&quot;Hour&quot;,&quot;Minute&quot;,&quot;Second&quot;]:
+  df[col] = pd.to_numeric(df[col])
+
+# Check the first few rows of the data in df
+df.head()
+
+# Check the first few rows of the data in df
+df.tail()
+
+# Check the data types of the columns in df
+df.info()
+
+
+# ------------------------------------------------------------
+# Add the dispatching base names supplied to the Uber foil data as a new column
+# ------------------------------------------------------------
+
+# Check the number of unique dispatching base numbers
+# in data
+data[&quot;dispatching_base_number&quot;].nunique()
+
+# Check the unique dispatching base names in data
+data[&quot;dispatching_base_number&quot;].unique().tolist()
+
+# Create a list of the dispatching base numbers
+# and the dispatching base names in data
+conditions1 = [data[&quot;dispatching_base_number&quot;]==&quot;B02512&quot;,
+              data[&quot;dispatching_base_number&quot;]==&quot;B02765&quot;,
+              data[&quot;dispatching_base_number&quot;]==&quot;B02764&quot;,
+              data[&quot;dispatching_base_number&quot;]==&quot;B02682&quot;,
+              data[&quot;dispatching_base_number&quot;]==&quot;B02617&quot;,
+              data[&quot;dispatching_base_number&quot;]==&quot;B02598&quot;
+              ]
+choices1 = [&quot;Unter&quot;,&quot;Grun&quot;,&quot;Danach-NY&quot;,&quot;Schmecken&quot;,
+           &quot;Weiter&quot;,&quot;Hinter&quot;]
+
+data[&quot;dispatching_base_name&quot;] = np.select(conditions1,
+                                       choices1, default =&quot;Unknown&quot;)
+
+# Check the unique base names in data
+data[&quot;dispatching_base_name&quot;].unique().tolist()
+
+# Check the number of unique dispatching
+# base names in data
+data[&quot;dispatching_base_name&quot;].nunique()
+
+data[&quot;date&quot;] = pd.to_datetime(data[&quot;date&quot;])
+
+# Extract Month column from data
+data[&quot;Month&quot;] = data[&quot;date&quot;].dt.month
+
+# Extract Day coumn from data
+data[&quot;Day&quot;] = data[&quot;date&quot;].dt.day
+
+# Extract Quarter column from data
+data[&quot;Quarter&quot;] = data[&quot;date&quot;].dt.quarter
+
+# Extract DayofWeekName from df
+data[&quot;DayOfWeek&quot;] = pd.to_datetime(data[&quot;date&quot;],
+                                 dayfirst= True).dt.day_name()
+
+# Check information about df
+df.info()
+
+# Check information about data
+data.info()
+
+
+# ------------------------------------------------------------
+# Remove columns not needed from the data
+# ------------------------------------------------------------
+
+# Remove the columns not needed
+cols_to_remove_df = [&quot;Date/Time&quot;,&quot;Date&quot;, &quot;Time&quot;,&quot;Base&quot;,&quot;Second&quot;]
+df.drop(cols_to_remove_df,inplace = True, axis = 1)
+
+# Remove the columns not needed
+cols_to_remove_data = [&quot;date&quot;,&quot;dispatching_base_number&quot;]
+data.drop(cols_to_remove_data,inplace = True, axis = 1)
+
+# Get the number of rows and columns in df
+df.shape
+
+# Get the number of rows and columns in data
+data.shape
+
+# Check the first few rows of df
+df.head()
+
+# Check the first few rows of data
+data.head()
+
+
+# ------------------------------------------------------------
+# Data Wrangling
+# ------------------------------------------------------------
+
+# Create a value count of BaseName in df
+base_count = df[&quot;BaseName&quot;].value_counts()
+base_count
+
+# Create a value count of dispatching_base_number in data
+dispacth_bn_count = data[&quot;dispatching_base_name&quot;].value_counts()
+dispacth_bn_count
+
+
+# ------------------------------------------------------------
+# Descriptive Statistics
+# ------------------------------------------------------------
+
+# Get the descriptive statistics of
+# the numeric variables in df
+# and pivot the results to make it presentable
+df.describe().T
+
+# Get the descriptive statistics of
+# the string columns in the df
+# and pivot the results to make it presentable
+df.describe(include = [&#x27;object&#x27;]).T
+
+# Get the descriptive statistics of
+# the numeric variables in data
+# and pivot the results to make it presentable
+data.describe().T
+
+# Get the descriptive statistics of
+# the string columns in the data
+# and pivot the results to make it presentable
+data.describe(include = [&#x27;object&#x27;]).T
+
+
+# ------------------------------------------------------------
+# Correlation Analysis
+# ------------------------------------------------------------
+
+# Get the numeric columns for correlation analysis in data
+corr_variables_data = data[[&quot;active_vehicles&quot;,&quot;trips&quot;]]
+
+# Get the correlation among the columns in data
+cor_res_data = corr_variables_data.corr()
+
+# Display the correlation result for data
+cor_res_data
+
+
+# ------------------------------------------------------------
+# Data Visualization
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Correlation Heatmap
+# ------------------------------------------------------------
+
+# Visualize the correlation result for df using heatmap
+sns.heatmap(cor_res_data,cmap=&#x27;RdBu&#x27;,
+            vmin = -1,vmax = 1)
+plt.title(&quot;Heatmap of the Numeric Variables&quot;)
+plt.tight_layout()
+
+
+# ------------------------------------------------------------
+# Histogram
+# ------------------------------------------------------------
+
+# Create a Histogram of monthly trips
+plt.hist(df[&quot;Month&quot;], bins = 10, rwidth = 0.8, range = (0.5, 12.5), alpha =.5)
+plt.xlabel(&quot;Month&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Distribution of Uber Monthly Trips&quot;, weight =&quot;bold&quot;)
+plt.grid(False);
+
+# Create a Histogram of daily trips
+plt.hist(df[&quot;Day&quot;], bins = 31, range = (0.5, 31.5))
+plt.xlabel(&quot;Day&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Distribution of Daily Trips&quot;)
+plt.grid(False);
+
+# Distribution of hourly trips
+plt.hist(df[&quot;Hour&quot;], bins = 24, range = (-0.5, 23.5), alpha = .5)
+plt.xlabel(&quot;Hour&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Distribution of Hourly Trips&quot;)
+plt.grid(False);
+
+# Distribution of minute trips
+plt.hist(df[&quot;Minute&quot;], bins = 60, range = (-0.5, 59.5), alpha = .5, color = &#x27;b&#x27;)
+plt.xlabel(&quot;Minute&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Distribution of Minute trips&quot;)
+plt.grid(False);
+
+# Distribution of longitude
+plt.hist(df[&quot;Lon&quot;], bins = 3, alpha = .5, color = &#x27;#A59D84&#x27;)
+plt.xlabel(&quot;Longitude&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Distribution of Longitude&quot;)
+plt.grid(False);
+
+# Distribution of latitude
+plt.hist(df[&quot;Lat&quot;], bins = 3, alpha = .5, color = &#x27;#F72C5B&#x27;)
+plt.xlabel(&quot;Latitude&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Distribution of Latitude&quot;)
+plt.grid(False);
+
+
+# ------------------------------------------------------------
+# Boxplots
+# ------------------------------------------------------------
+
+# Create a univriate boxplot of active vehicles
+sns.boxplot( x= data[&quot;active_vehicles&quot;],palette = &#x27;Set1&#x27;)
+plt.grid(False);
+
+# Create a univariate boxplot of trips
+sns.boxplot( x= data[&quot;trips&quot;],palette = &#x27;Set2&#x27;)
+plt.grid(False);
+
+# Create a boxplot of active vehicles and dispatching base names
+sns.boxplot( x = data[&quot;dispatching_base_name&quot;], y = data[&quot;active_vehicles&quot;],
+            palette =&quot;rainbow&quot;)
+plt.title(&quot;Boxplots of Active Vehicles and Base Names&quot;)
+plt.grid(False);
+
+# Create a boxplot of trips and dispatching base names
+sns.boxplot( x = data[&quot;dispatching_base_name&quot;],
+            y = data[&quot;trips&quot;], palette =&quot;icefire&quot;)
+plt.title(&quot;Boxplots of Trips and Base Names&quot;)
+plt.grid(False);
+
+
+# ------------------------------------------------------------
+# Barplot
+# ------------------------------------------------------------
+
+# Create month pivot
+month_pivot = df.pivot_table(index = [&quot;Month&quot;], values = [&quot;BaseName&quot;],
+                             aggfunc = &quot;count&quot;)
+
+# Create a barplot for monthly trip
+month_pivot.plot(kind =&#x27;bar&#x27;, color = &#x27;#E1F548&#x27;)
+plt.xlabel(&quot;Month&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Barplot of Monthly Trips&quot;)
+#plt.legend(&#x27;off&#x27;)
+plt.grid(False);
+
+# Create quarter pivot
+quarter_pivot = df.pivot_table(index = [&quot;Quarter&quot;], values = [&quot;BaseName&quot;],
+                             aggfunc = &quot;count&quot;)
+
+# Create a barplot for quarterly trips
+quarter_pivot.plot(kind =&#x27;bar&#x27;, color = &quot;#118B50&quot;)
+plt.xlabel(&quot;Quarter&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Barplot of Quarterly Trips&quot;)
+plt.grid(False);
+
+# Create season pivot
+season_pivot = df.pivot_table(index = [&quot;Season&quot;], values = [&quot;BaseName&quot;],
+                             aggfunc = &quot;count&quot;)
+
+# Create a barplot for season trips
+season_pivot.plot(kind =&#x27;bar&#x27;, color = &quot;#441752&quot;)
+plt.xlabel(&quot;Season&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Barplot of Season Trips&quot;)
+plt.grid(False);
+
+# Create day pivot
+day_pivot = df.pivot_table(index = [&quot;Day&quot;], values = [&quot;BaseName&quot;],
+                             aggfunc = &quot;count&quot;)
+
+#  Create a barplot for daily trips
+day_pivot.plot(kind =&#x27;bar&#x27;, color = &quot;#0A5EB0&quot;)
+plt.xlabel(&quot;Day&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Barplot of Daily Trips&quot;)
+plt.grid(False);
+
+# Create  week type pivot
+weektype_pivot = df.pivot_table(index = [&quot;WeekdayOrWeekend&quot;], values = [&quot;BaseName&quot;],
+                             aggfunc = &quot;count&quot;)
+
+# Create a barplot for week type trips
+weektype_pivot.plot(kind =&#x27;bar&#x27;, color = &quot;#85A98F&quot;)
+plt.xlabel(&quot;Week Type&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Barplot of Week Type Trips&quot;)
+plt.grid(False);
+
+# Create hour pivot
+hour_pivot = df.pivot_table(index = [&quot;Hour&quot;], values = [&quot;BaseName&quot;],
+                             aggfunc = &quot;count&quot;)
+
+# Create a barplot for week type trips
+hour_pivot.plot(kind =&#x27;bar&#x27;, color = &quot;#A925AF&quot;)
+plt.xlabel(&quot;Hour&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Barplot of Hourly trips&quot;)
+plt.grid(False);
+
+# Create period of day pivot
+periodofday_pivot = df.pivot_table(index = [&quot;PeriodOfDay&quot;], values = [&quot;BaseName&quot;],
+                             aggfunc = &quot;count&quot;)
+
+# Create a barplot for week type trips
+periodofday_pivot.plot(kind =&#x27;bar&#x27;, color = &quot;#85A98F&quot;)
+plt.xlabel(&quot;Period of Day&quot;)
+plt.ylabel(&quot;Frequency&quot;)
+plt.title(&quot;Barplot of Period of Day trips&quot;)
+plt.grid(False);
+
+
+# ------------------------------------------------------------
+# Countplot
+# ------------------------------------------------------------
+
+# Create a counplot of the bases
+sns.countplot(x = &quot;BaseName&quot;,data = df,
+              palette = &quot;icefire&quot;,
+              order = df[&quot;BaseName&quot;].value_counts(ascending = True).index)
+plt.xticks(rotation = 90)
+plt.grid(False);
+
+# Create a counplot of the dispatching base names
+sns.countplot(x = &quot;dispatching_base_name&quot;,data = data,
+              palette = &quot;plasma&quot;,
+    order=data[&quot;dispatching_base_name&quot;].value_counts(ascending = True).index)
+plt.xticks(rotation = 90)
+plt.grid(False);
+
+
+# ------------------------------------------------------------
+# Scatterplots
+# ------------------------------------------------------------
+
+# Create a scatterplot of active vehicles and
+# trips in data
+plt.scatter(&quot;active_vehicles&quot;,&quot;trips&quot;, data = data,
+            color = &quot;teal&quot;)
+plt.title(&quot;A scatterplot of Active vehicles and Trips&quot;,fontsize = 12)
+plt.xlabel(&#x27;Active Vehicles&#x27;)
+plt.ylabel(&#x27;Trips&#x27;)
+plt.grid(False);
+
+# Create a scatterplot of active vehicles and
+# trips in data
+plt.scatter(&quot;Lon&quot;,&quot;Lat&quot;, data = df,
+            color = &quot;#FBA834&quot;)
+plt.title(&quot;A scatterplot of Latitude and longitude&quot;, fontsize = 12)
+plt.xlabel(&#x27;Longitude&#x27;)
+plt.ylabel(&#x27;Latitude&#x27;)
+plt.grid(False);
+
+
+# ------------------------------------------------------------
+# Heatmap
+# ------------------------------------------------------------
+
+# Make a copy of df to use for heatmaps
+df_heatmaps = df.copy()
+
+# Get the needed columns for the first heatmap
+df_heatmap1 = df_heatmaps[[&#x27;Hour&#x27;,&#x27;DayOfWeek&#x27;,&#x27;BaseName&#x27;]]
+
+# pivot the data so it is in wide form
+df_heatmap1_wide = pd.pivot_table(df_heatmap1, index = [&#x27;DayOfWeek&#x27;],
+              values = &#x27;BaseName&#x27;, columns = [&#x27;Hour&#x27;], aggfunc = &#x27;count&#x27;,
+                                  fill_value = 0)
+
+# Create a list to reorder/sort the days
+days = [&#x27;Sunday&#x27;,&#x27;Monday&#x27;,&#x27;Tuesday&#x27;,&#x27;Wednesday&#x27;,&#x27;Thursday&#x27;,&#x27;Friday&#x27;,&#x27;Saturday&#x27;]
+
+# Reorder the days so they run from Sunday to Saturday
+df_heatmap1_wide = df_heatmap1_wide.groupby([&#x27;DayOfWeek&#x27;]).sum().reindex(days)
+df_heatmap1_wide
+
+plt.figure(figsize = (8,5))
+sns.heatmap(df_heatmap1_wide, linewidth = 2,
+            cmap = &#x27;magma&#x27;, cbar = False)
+plt.title(&#x27;Hourly Trips for each Day&#x27;)
+plt.xticks(rotation = 90)
+plt.xlabel(&#x27;Hour of Day&#x27;)
+plt.ylabel(&#x27;Day of Week&#x27;)
+plt.grid(False);
+
+# Get the needed columns for the second heatmap
+df_heatmap2 = df_heatmaps[[&#x27;Month&#x27;,&#x27;DayOfWeek&#x27;,&#x27;BaseName&#x27;]]
+
+# pivot the data so it is in wide form
+df_heatmap2_wide = pd.pivot_table(df_heatmap2, index = [&#x27;DayOfWeek&#x27;],
+              values = &#x27;BaseName&#x27;, columns = [&#x27;Month&#x27;], aggfunc = &#x27;count&#x27;,
+                                  fill_value = 0)
+
+# Reorder the days so they run from Sunday to Saturday
+df_heatmap2_wide = df_heatmap2_wide.groupby([&#x27;DayOfWeek&#x27;]).sum().reindex(days)
+df_heatmap2_wide
+
+plt.figure(figsize = (8,5))
+sns.heatmap(df_heatmap2_wide, linewidth = 2,
+            cmap = &#x27;magma&#x27;,cbar =False)
+plt.title(&#x27;Monthly Trips by Days&#x27;)
+plt.xticks(rotation = 90)
+plt.xlabel(&#x27;Month&#x27;)
+plt.ylabel(&#x27;Day of Week&#x27;)
+plt.grid(False);
+
+# Make a copy of data for  heatmaps
+data_heatmap3 = data.copy()
+
+# Get the needed columns for the third heatmap
+data_heatmap3 = data_heatmap3[[&#x27;Month&#x27;,&#x27;DayOfWeek&#x27;,&#x27;trips&#x27;]]
+
+# pivot the data so it is in wide form
+data_heatmap3_wide = pd.pivot_table(data_heatmap3, index = [&#x27;DayOfWeek&#x27;],
+              values = &#x27;trips&#x27;, columns = [&#x27;Month&#x27;], aggfunc = &#x27;sum&#x27;,
+                                  fill_value = 0)
+
+# Reorder the days so they run from Sunday to Saturday
+data_heatmap3_wide = data_heatmap3_wide.groupby([&#x27;DayOfWeek&#x27;])\
+                    .sum().reindex(days)
+data_heatmap3_wide
+
+plt.figure(figsize = (8,5))
+sns.heatmap(data_heatmap3_wide, linewidth = 2,
+            cmap = &#x27;magma&#x27;, square = True,
+            cbar = False)
+plt.title(&#x27;Daily Trips in each Month&#x27;)
+plt.xticks(rotation = 90)
+plt.xlabel(&#x27;Month&#x27;)
+plt.ylabel(&#x27;Day of Week&#x27;)
+plt.grid(False);
+
+
+# ------------------------------------------------------------
+# Map Visual
+# ------------------------------------------------------------
+
+# Lines of code used in this cell adapted from
+# https://medium.com/analytics-vidhya/exploratory-data-analysis-of-uber-pickups-in-nyc-from-april-to-september-2014-ec78d5a35f78
+west, south, east, north = -74.26, 40.50, -73.70, 40.92   # Define the Latitiude and Longitude
+fig = plt.figure(figsize=(14,10))
+ax = fig.add_subplot(111)
+df_map = Basemap(projection=&#x27;merc&#x27;, llcrnrlat=south, urcrnrlat=north,
+            llcrnrlon=west, urcrnrlon=east, lat_ts=south, resolution=&#x27;i&#x27;)
+x, y = df_map(df[&#x27;Lon&#x27;].values, df[&#x27;Lat&#x27;].values)
+df_map.hexbin(x, y, gridsize=1000,
+         bins=&#x27;log&#x27;, cmap=cm.YlOrRd_r);
+
+
+# ------------------------------------------------------------
+# Data Preparation for Machine Learning tasks
+# ------------------------------------------------------------
+
+# Create a copy of the data
+data1 = data.copy()
+
+# Convert Day, Month and Quarters columns to string type
+# for data1
+for col in [&quot;Day&quot;, &quot;Month&quot;,&quot;Quarter&quot;]:
+  data1[col] = data1[col].astype(str)
+
+# Check information about data
+data1.info()
+
+# Get the features and the label
+X = data1.drop(columns = &quot;trips&quot;)
+X = pd.get_dummies(X,dtype = &#x27;int&#x27;) # Encode categorical variables
+y = data1[&quot;trips&quot;]
+
+# Check the first few rows
+X.head()
+
+y.head()
+
+# Split the data into train and test sets (80% for train set, and 20% for test set)
+X_train, X_test, y_train, y_test = train_test_split(X,y,test_size = 0.2, random_state = 42)
+# The random_state argument is added to handle randomness and ensure reproducibility.
+print(X_train.shape, X_test.shape)
+
+
+# ------------------------------------------------------------
+# Model Definition and Training
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Linear  Regression Model
+# ------------------------------------------------------------
+
+# Instatiate the linear regresion model
+reg_model = LinearRegression()
+
+# Fit the model on the train data
+reg_model.fit(X_train, y_train)
+
+# Get the intercept
+reg_model.intercept_
+
+# Get the model coefficients
+reg_model.coef_
+
+# Present the coefficients as a DataFrame
+reg_coeff_df = pd.DataFrame (reg_model.coef_, X.columns, columns = [&#x27;Coefficient&#x27;])
+reg_coeff_df
+
+# Make prediction with the X_test set
+reg_y_pred = reg_model.predict(X_test)
+
+
+# ------------------------------------------------------------
+# Place the predicted value side by side with y_test - Linear Regression Model
+# ------------------------------------------------------------
+
+reg_compare = y_test.to_frame(&#x27;Actual Values&#x27;)
+
+reg_compare[&#x27;Predicted Values&#x27;] = reg_y_pred.round().astype(int)
+
+reg_compare.head(20)
+
+
+# ------------------------------------------------------------
+# Decision Tree Regression Model
+# ------------------------------------------------------------
+
+dec_model = DecisionTreeRegressor(max_depth = 3)
+# We set the depth to 3 to keep the size of the tree small
+
+dec_model.fit(X_train, y_train)
+
+# Make prediction with the X_test set
+dec_y_pred = dec_model.predict(X_test)
+
+
+# ------------------------------------------------------------
+# Place the predicted value side by side with y_test - Decision Tree Model
+# ------------------------------------------------------------
+
+dec_compare = y_test.to_frame(&#x27;Actual Values&#x27;)
+
+dec_compare[&#x27;Predicted Values&#x27;] = dec_y_pred.round().astype(int)
+
+dec_compare.head(20)
+
+# Visualize the decision tree model result
+fig = plt.figure(figsize = (12, 10))
+_ = tree.plot_tree(dec_model,feature_names = X.columns, filled= True)
+
+
+# ------------------------------------------------------------
+# Random Forest Regression Model
+# ------------------------------------------------------------
+
+rf_model = RandomForestRegressor(random_state = 42)
+
+rf_model.fit(X_train, y_train)
+
+# Make prediction with the X_test set
+rf_y_pred = rf_model.predict(X_test)
+
+
+# ------------------------------------------------------------
+# Place the predicted value side by side with y_test - Random Forest Model
+# ------------------------------------------------------------
+
+rf_compare = y_test.to_frame(&#x27;Actual Values&#x27;)
+
+rf_compare[&#x27;Predicted Values&#x27;] = rf_y_pred.round().astype(int)
+
+rf_compare.head(20)
+
+
+# ------------------------------------------------------------
+# XGBoost Regression Model
+# ------------------------------------------------------------
+
+xgb_model = XGBRegressor(base_score=None, booster=None)
+
+xgb_model.fit(X_train, y_train)
+
+# Make prediction with the X_test set
+xgb_y_pred = xgb_model.predict(X_test)
+
+
+# ------------------------------------------------------------
+# Place the predicted value side by side with y_test - XGBoost Model
+# ------------------------------------------------------------
+
+xgb_compare = y_test.to_frame(&#x27;Actual Values&#x27;)
+
+xgb_compare[&#x27;Predicted Values&#x27;] = xgb_y_pred.round().astype(int)
+
+xgb_compare.head(20)
+
+
+# ------------------------------------------------------------
+# Model Evaluation
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Model Evaluation for Linear Regression Model
+# ------------------------------------------------------------
+
+reg_r_squared = r2_score(y_test, reg_y_pred)
+reg_r_squared
+
+reg_mae = mean_absolute_error(y_test, reg_y_pred)
+reg_mae
+
+reg_rmse = sqrt(mean_squared_error(y_test, reg_y_pred))
+reg_rmse
+
+reg_mape = mean_absolute_percentage_error(y_test,reg_y_pred)*100
+reg_mape
+
+
+# ------------------------------------------------------------
+# Model Evaluation for Decision Tree Model
+# ------------------------------------------------------------
+
+dec_r_squared = r2_score(y_test, dec_y_pred)
+dec_r_squared
+
+dec_mae = mean_absolute_error(y_test, dec_y_pred)
+dec_mae
+
+dec_rmse = sqrt(mean_squared_error(y_test, dec_y_pred))
+dec_rmse
+
+dec_mape = mean_absolute_percentage_error(y_test,dec_y_pred)*100
+dec_mape
+
+
+# ------------------------------------------------------------
+# Model Evaluation for Random Forest Model
+# ------------------------------------------------------------
+
+rf_r_squared = r2_score(y_test, rf_y_pred)
+rf_r_squared
+
+rf_mae = mean_absolute_error(y_test, rf_y_pred)
+rf_mae
+
+rf_rmse = sqrt(mean_squared_error(y_test, rf_y_pred))
+rf_rmse
+
+rf_mape = mean_absolute_percentage_error(y_test,rf_y_pred)*100
+rf_mape
+
+
+# ------------------------------------------------------------
+# Model Evaluation for XGBoost Model
+# ------------------------------------------------------------
+
+xgb_r_squared = r2_score(y_test, xgb_y_pred)
+xgb_r_squared
+
+xgb_mae = mean_absolute_error(y_test, xgb_y_pred)
+xgb_mae
+
+xgb_rmse = sqrt(mean_squared_error(y_test, xgb_y_pred))
+xgb_rmse
+
+xgb_mape = mean_absolute_percentage_error(y_test,xgb_y_pred)*100
+xgb_mape
+
+
+# ------------------------------------------------------------
+# KMeans Clustering
+# ------------------------------------------------------------
+
+# Define cluster
+location_clus = df[[&#x27;Lat&#x27;,&#x27;Lon&#x27;]]
+
+# Check cluster data type
+location_clus.dtypes
+
+# Instantiate the KMeans model
+kmeans = KMeans(n_clusters = 5, random_state = 0)
+
+# Fit the cluster model
+kmeans.fit(location_clus)
+
+# Create centroids for the clusters
+centroids = kmeans.cluster_centers_
+centroids
+
+# Make it a Data Frame
+clocation = pd.DataFrame(centroids, columns = [&#x27;Latitude&#x27;, &#x27;Longitude&#x27;])
+clocation.head()
+
+# Make a scatterplot
+plt.scatter(clocation[&#x27;Latitude&#x27;], clocation[&#x27;Longitude&#x27;], marker = &quot;x&quot;, color = &#x27;#FF7F3E&#x27;, s = 200)
+plt.grid(False);
+
+# Get the centroid values
+centroid = clocation.values.tolist()
+
+# Create the map
+map = folium.Map(location = [40.71600413400166, -73.98971408426613], zoom_start = 10)
+
+# Map the locations
+for point in range(0, len(centroid)):
+  folium.Marker(centroid[point], popup = centroid[point]).add_to(map)
+
+# Display the map
+map
+
+# Generate the KMeans lable
+label = kmeans.labels_
+label
+
+# Create a new DataFrame from the existing one
+df_new = df
+
+# Add the label generated to the new DataFrame
+df_new[&#x27;Clusters&#x27;] = label
+df_new.head(3)
+
+# Create a catplot to visualize the clusters
+sns.catplot(data=df_new,x=&quot;Clusters&quot;,kind=&quot;count&quot;,aspect=2)
+plt.grid(False);
+
+# Make a prediction for a new location
+new_location = [(40.86, -75.56)]
+kmeans.predict(new_location)
+
+# Check the first few rows
+clocation.head()
+
+
+# ------------------------------------------------------------
+# Exporting and download cleaned datasets
+# ------------------------------------------------------------
+
+# Export the cleaned df
+df.to_csv(&quot;uber_cleaned.csv&quot;)
+
+# Export the cleaned data
+data.to_csv(&quot;uber_foil_cleaned.csv&quot;)
+
+# Download cleaned df
+try:
+  from google.colab import files
+  files.download(&quot;uber_cleaned.csv&quot;)
+except ImportError:
+  print(&#x27;Saved in the current folder&#x27;)
+
+# Download cleaned data
+try:
+  from google.colab import files
+  files.download(&quot;uber_foil_cleaned.csv&quot;)
+except ImportError:
+  print(&#x27;Saved in the current folder&#x27;)</pre></details><details><summary>R: pickup map<span>51 lines</span></summary><button type="button" data-c="or">Copy code</button><pre id="or" tabindex="0"># Set the working directory
+setwd(&quot;C:\\Users\\Hp\\Desktop\\WORKSTATION - TEMP\\UBER DATA ANALYSIS AND DATA VISUALIZATION\\UBER DATA&quot;)
+
+# Install the package needed
+install.packages(&quot;ggthemes&quot;)
+
+# Load the libraries to use
+
+library(tidyverse)
+library(ggplot2)
+library(dplyr)
+library(lubridate)
+library(ggthemes)
+library(scales)
+
+
+# Load in the data
+
+apr &lt;- read.csv(&quot;uber-raw-data-apr14.csv&quot;)
+may &lt;- read.csv(&quot;uber-raw-data-may14.csv&quot;)
+jun &lt;- read.csv(&quot;uber-raw-data-jun14.csv&quot;)
+jul &lt;- read.csv(&quot;uber-raw-data-jul14.csv&quot;)
+aug &lt;- read.csv(&quot;uber-raw-data-aug14.csv&quot;)
+sep &lt;- read.csv(&quot;uber-raw-data-sep14.csv&quot;)
+
+
+# Append the data in a single file
+uber &lt;- rbind(apr,may,jun,jul,aug,sep)
+
+# Shuffle the rows, so no base is drawn on top of all the others
+set.seed(42)
+uber &lt;- uber[sample(nrow(uber)), ]
+
+# Check the details of the data
+glimpse(uber)
+
+min_lat &lt;- 40.5774
+max_lat &lt;- 40.9176
+min_long &lt;- -74.15
+max_long &lt;- -73.7004
+
+map &lt;- ggplot(uber, aes(x=Lon, y=Lat, color = Base))+
+  geom_point(size=0.1)+
+  scale_x_continuous(limits = c(min_long,max_long))+
+  scale_y_continuous(limits = c(min_lat,max_lat))+
+  guides(color = guide_legend(override.aes = list(size = 4)))+
+  theme_map()+
+  ggtitle(&quot;Uber Trips by Base&quot;)
+
+# Show the map
+map</pre></details></div><div><h3>2027 forecast</h3><p class="note" style="margin:0 0 14px">Forecast to December 2027</p><p style="margin:0 0 18px"><a class="gh" href="https://github.com/chubaogugua/uber-2027-forecast-nyc">View on GitHub</a></p><details><summary>Python: forecast, tests and charts<span>150 lines</span></summary><button type="button" data-c="fp">Copy code</button><pre id="fp" tabindex="0"># ------------------------------------------------------------
+# Uber trips in New York City: 2027 forecast
+# ------------------------------------------------------------
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Assumptions: change these to test other scenarios
+GROWTH_2027 = 0.03    # growth applied to 2026 (a judgement, see section 3)
+UBER_SHARE  = 0.72    # Uber&#x27;s average share of Uber + Lyft trips
+BAND        = 0.055   # width of the low/high range (see section 3)
+
+
+# ------------------------------------------------------------
+# 1. Load the data
+# ------------------------------------------------------------
+
+# Uber + Lyft trips per day, by month
+combined = {
+ 2022: [475854,572114,595270,591746,585714,592656,563353,554361,593114,622770,602819,634379],
+ 2023: [596095,641461,658499,638161,640244,645549,617161,591032,661698,651179,642308,661815],
+ 2024: [634329,667560,686479,657765,667886,670772,618802,617043,640325,646072,666250,679639],
+ 2025: [658246,690694,662479,658465,680359,662265,633966,621658,647819,687375,693938,713174],
+ 2026: [672214,709840,711542,699863,713730,707670,674877,661080]}
+# September 2026 is derived: September 2025 plus the reported 8.0% growth
+combined[2026].append(round(647819 * 1.08))
+# October 2026 is derived: Uber&#x27;s count divided by its 71.6% share that month
+combined[2026].append(round(524600 / 0.716))
+
+values = [v for year in combined for v in combined[year]]
+hv = pd.Series(values, index=pd.period_range(&quot;2022-01&quot;, periods=len(values), freq=&quot;M&quot;), dtype=float)
+
+# Uber only, trips per day
+uber = pd.Series([496376,515017,489718,505656,514300,512268,494789,508081,490486,477212,513479,524600],
+                 index=pd.period_range(&quot;2025-11&quot;, periods=12, freq=&quot;M&quot;), dtype=float)
+print(hv.tail(12).round(0).to_string())
+print(&quot;Uber&#x27;s average share:&quot;, round((uber / hv[uber.index]).mean(), 3))
+
+
+# ------------------------------------------------------------
+# 2. Why the 2014 data can&#x27;t do this alone
+# ------------------------------------------------------------
+
+pickups_2014 = np.array([564516,652435,663844,796121,829275,1028136])
+x = np.arange(6)
+future = np.arange(153, 165)          # Jan-Dec 2027, counted from April 2014
+straight = np.polyval(np.polyfit(x, pickups_2014, 1), future).sum()
+compound = np.exp(np.polyval(np.polyfit(x, np.log(pickups_2014), 1), future)).sum()
+print(f&quot;Straight-line trend:        {straight/1e6:,.0f} million trips in 2027&quot;)
+print(f&quot;Constant monthly growth:    {compound/1e12:,.0f} trillion trips in 2027&quot;)
+
+
+# ------------------------------------------------------------
+# 3. Test simple methods on past months
+# ------------------------------------------------------------
+
+def growth12(s):
+    return s.iloc[-12:].sum() / s.iloc[-24:-12].sum() - 1
+
+def last_year_plus(s, horizon, g):
+    return np.array([s.iloc[-12 + i % 12] * (1 + g) ** (i // 12 + 1) for i in range(horizon)])
+
+methods = {&quot;Same as last year&quot;:       lambda s: 0.0,
+           &quot;Recent growth continues&quot;: lambda s: growth12(s),
+           &quot;Half of recent growth&quot;:   lambda s: growth12(s) / 2,
+           &quot;Last year + 3%&quot;:          lambda s: 0.03}
+rows = []
+for name, g in methods.items():
+    monthly, total = [], []
+    for end in range(24, len(hv) - 11):
+        train = hv.iloc[:end]
+        h = min(14, len(hv) - end)
+        actual, pred = hv.iloc[end:end+h].values, last_year_plus(train, h, g(train))
+        monthly += list(abs(pred / actual - 1))
+        total.append(abs(actual.sum() / pred.sum() - 1))
+    rows.append([name, 100*np.mean(monthly), 100*max(total)])
+backtest = pd.DataFrame(rows, columns=[&quot;Method&quot;, &quot;Average monthly error %&quot;, &quot;Worst total error %&quot;]).round(1)
+backtest
+
+
+# ------------------------------------------------------------
+# 4. Forecast 2027
+# ------------------------------------------------------------
+
+recent = growth12(hv)
+base = hv[&quot;2026-01&quot;:&quot;2026-10&quot;].tolist()
+# November and December 2026 aren&#x27;t published, so estimate them from 2025
+base += [v * (1 + recent) for v in hv[&quot;2025-11&quot;:&quot;2025-12&quot;]]
+base = np.array(base)
+
+months = pd.period_range(&quot;2027-01&quot;, periods=12, freq=&quot;M&quot;)
+fc = pd.DataFrame({&quot;MonthNo&quot;: range(1, 13), &quot;Month&quot;: [m.strftime(&quot;%b&quot;) for m in months]})
+days = np.array([m.days_in_month for m in months])
+fc[&quot;Trips2026&quot;] = [uber.get(pd.Period(f&quot;2026-{i:02d}&quot;, &quot;M&quot;), base[i-1] * UBER_SHARE) for i in range(1, 13)]
+fc[&quot;Status2026&quot;] = [&quot;Actual&quot;] * 10 + [&quot;Estimated&quot;] * 2
+fc[&quot;Forecast2027&quot;] = base * UBER_SHARE * (1 + GROWTH_2027)
+fc[&quot;Low2027&quot;] = fc[&quot;Forecast2027&quot;] * (1 - BAND)
+fc[&quot;High2027&quot;] = fc[&quot;Forecast2027&quot;] * (1 + BAND)
+fc[&quot;MonthTotal2026&quot;] = fc[&quot;Trips2026&quot;] * days
+for c in [&quot;Forecast&quot;, &quot;Low&quot;, &quot;High&quot;]:
+    fc[f&quot;MonthTotal{c}&quot;] = fc[f&quot;{c}2027&quot;] * days
+num = fc.columns.difference([&quot;MonthNo&quot;, &quot;Month&quot;, &quot;Status2026&quot;])
+fc[num] = fc[num].round(0).astype(&quot;int64&quot;)
+
+t26, t27 = fc[&quot;MonthTotal2026&quot;].sum(), fc[&quot;MonthTotalForecast&quot;].sum()
+print(f&quot;Uber + Lyft growth, last 12 months: {recent:.1%}&quot;)
+print(f&quot;2026 total (Nov-Dec estimated): {t26/1e6:.1f} million&quot;)
+print(f&quot;2027 forecast: {t27/1e6:.1f} million ({t27/t26-1:+.1%})&quot;)
+print(f&quot;Range: {fc[&#x27;MonthTotalLow&#x27;].sum()/1e6:.0f} to {fc[&#x27;MonthTotalHigh&#x27;].sum()/1e6:.0f} million&quot;)
+fc[[&quot;Month&quot;, &quot;Trips2026&quot;, &quot;Forecast2027&quot;, &quot;Low2027&quot;, &quot;High2027&quot;, &quot;MonthTotalForecast&quot;]]
+
+
+# ------------------------------------------------------------
+# 5. Charts
+# ------------------------------------------------------------
+
+BLUE, GREY, INK = &quot;#2a78d6&quot;, &quot;#8a8984&quot;, &quot;#3b3a37&quot;
+plt.rcParams.update({&quot;font.size&quot;: 11, &quot;axes.spines.top&quot;: False, &quot;axes.spines.right&quot;: False,
+                     &quot;text.color&quot;: INK, &quot;axes.labelcolor&quot;: INK, &quot;xtick.color&quot;: INK, &quot;ytick.color&quot;: INK})
+fig, ax = plt.subplots(figsize=(10, 5.2), dpi=110)
+ax.fill_between(fc[&quot;Month&quot;], fc[&quot;Low2027&quot;]/1e3, fc[&quot;High2027&quot;]/1e3, color=BLUE, alpha=.15, lw=0, label=&quot;2027 range&quot;)
+ax.plot(fc[&quot;Month&quot;], fc[&quot;Forecast2027&quot;]/1e3, color=BLUE, lw=2, marker=&quot;o&quot;, label=&quot;2027 forecast&quot;)
+ax.plot(fc[&quot;Month&quot;], fc[&quot;Trips2026&quot;]/1e3, color=GREY, lw=2, ls=&quot;--&quot;, label=&quot;2026 (Nov-Dec estimated)&quot;)
+ax.set_ylabel(&quot;Thousand trips per day&quot;)
+ax.set_title(&quot;Uber trips per day in New York City, 2027 forecast&quot;, loc=&quot;left&quot;, weight=&quot;bold&quot;)
+ax.grid(axis=&quot;y&quot;, alpha=.25); ax.legend(frameon=False, loc=&quot;upper left&quot;, ncol=3); ax.set_ylim(440, 620)
+plt.savefig(&quot;uber_forecast_2027.png&quot;, bbox_inches=&quot;tight&quot;); plt.show()
+
+fig, ax = plt.subplots(figsize=(10, 4.6), dpi=110)
+ax.plot(hv.index.to_timestamp(), hv/1e3, color=GREY, lw=2, label=&quot;Actual&quot;)
+ax.plot(months.to_timestamp(), fc[&quot;Forecast2027&quot;]/UBER_SHARE/1e3, color=BLUE, lw=2, label=&quot;2027 forecast&quot;)
+ax.set_ylabel(&quot;Thousand trips per day&quot;); ax.set_ylim(0, 850)
+ax.set_title(&quot;Uber and Lyft combined, 2022 to 2027&quot;, loc=&quot;left&quot;, weight=&quot;bold&quot;)
+ax.grid(axis=&quot;y&quot;, alpha=.25); ax.legend(frameon=False, loc=&quot;lower right&quot;)
+plt.show()
+
+
+# ------------------------------------------------------------
+# 6. Save the results for R and Power BI
+# ------------------------------------------------------------
+
+fc.to_csv(&quot;forecast_2027.csv&quot;, index=False)
+hist = pd.DataFrame({&quot;Date&quot;: hv.index.to_timestamp().strftime(&quot;%Y-%m-%d&quot;), &quot;TripsPerDay&quot;: hv.values.astype(int), &quot;Type&quot;: &quot;Actual&quot;})
+hist.loc[hist[&quot;Date&quot;].isin([&quot;2026-09-01&quot;, &quot;2026-10-01&quot;]), &quot;Type&quot;] = &quot;Derived&quot;
+fut = pd.DataFrame({&quot;Date&quot;: months.to_timestamp().strftime(&quot;%Y-%m-%d&quot;),
+                    &quot;TripsPerDay&quot;: (fc[&quot;Forecast2027&quot;]/UBER_SHARE).round().astype(int), &quot;Type&quot;: &quot;Forecast&quot;})
+pd.concat([hist, fut]).to_csv(&quot;history_and_forecast.csv&quot;, index=False)
+backtest.to_csv(&quot;backtest.csv&quot;, index=False)
+print(&quot;Saved forecast_2027.csv, history_and_forecast.csv and backtest.csv&quot;)</pre></details><details><summary>R: forecast cross-check<span>61 lines</span></summary><button type="button" data-c="fr">Copy code</button><pre id="fr" tabindex="0"># Uber trips in New York City: 2027 forecast
+# Same method as the Python notebook. Runs on its own; no data files needed.
+# First time only: install.packages(&quot;ggplot2&quot;)
+library(ggplot2)
+
+# Assumptions: change these to test other scenarios
+growth_2027 &lt;- 0.03    # growth applied to 2026
+uber_share  &lt;- 0.72    # Uber&#x27;s average share of Uber + Lyft trips
+band        &lt;- 0.055   # width of the low/high range
+
+# Uber + Lyft trips per day, Jan 2025 to Oct 2026 (NYC TLC)
+# Sep 2026 = Sep 2025 plus the reported 8.0%; Oct 2026 = Uber&#x27;s count / 71.6% share
+y2024_nov_dec &lt;- c(666250, 679639)
+y2025 &lt;- c(658246, 690694, 662479, 658465, 680359, 662265,
+           633966, 621658, 647819, 687375, 693938, 713174)
+y2026 &lt;- c(672214, 709840, 711542, 699863, 713730, 707670,
+           674877, 661080, round(647819 * 1.08), round(524600 / 0.716))
+
+# Uber only, trips per day, Jan to Oct 2026
+uber_2026 &lt;- c(489718, 505656, 514300, 512268, 494789, 508081,
+               490486, 477212, 513479, 524600)
+
+# Growth over the last 12 months
+recent &lt;- sum(y2025[11:12], y2026) / sum(y2024_nov_dec, y2025[1:10]) - 1
+
+# November and December 2026 aren&#x27;t published, so estimate them from 2025
+base &lt;- c(y2026, y2025[11:12] * (1 + recent))
+days &lt;- c(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+
+fc &lt;- data.frame(
+  Month    = factor(month.abb, levels = month.abb),
+  Trips2026 = round(c(uber_2026, base[11:12] * uber_share)),
+  Forecast  = base * uber_share * (1 + growth_2027)
+)
+fc$Low   &lt;- round(fc$Forecast * (1 - band))
+fc$High  &lt;- round(fc$Forecast * (1 + band))
+fc$Total &lt;- round(fc$Forecast * days)
+fc$Forecast &lt;- round(fc$Forecast)
+
+print(fc, row.names = FALSE)
+cat(sprintf(&quot;\nGrowth, last 12 months: %.1f%%\n&quot;, 100 * recent))
+cat(sprintf(&quot;2026 total (Nov-Dec estimated): %.1f million\n&quot;, sum(fc$Trips2026 * days) / 1e6))
+cat(sprintf(&quot;2027 forecast: %.1f million\n&quot;, sum(fc$Total) / 1e6))
+cat(sprintf(&quot;Range: %.0f to %.0f million\n&quot;,
+            sum(fc$Low * days) / 1e6, sum(fc$High * days) / 1e6))
+
+p &lt;- ggplot(fc, aes(Month, group = 1)) +
+  geom_ribbon(aes(ymin = Low / 1000, ymax = High / 1000, fill = &quot;2027 range&quot;), alpha = 0.18) +
+  geom_line(aes(y = Trips2026 / 1000, colour = &quot;2026 (Nov-Dec estimated)&quot;), linewidth = 0.9, linetype = &quot;dashed&quot;) +
+  geom_line(aes(y = Forecast / 1000, colour = &quot;2027 forecast&quot;), linewidth = 0.9) +
+  geom_point(aes(y = Forecast / 1000, colour = &quot;2027 forecast&quot;), size = 2.5) +
+  scale_colour_manual(values = c(&quot;2027 forecast&quot; = &quot;#2a78d6&quot;, &quot;2026 (Nov-Dec estimated)&quot; = &quot;#8a8984&quot;)) +
+  scale_fill_manual(values = c(&quot;2027 range&quot; = &quot;#2a78d6&quot;)) +
+  labs(title = &quot;Uber trips per day in New York City, 2027 forecast&quot;,
+       x = NULL, y = &quot;Thousand trips per day&quot;, colour = NULL, fill = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = &quot;top&quot;, panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank(), plot.title = element_text(face = &quot;bold&quot;))
+
+print(p)
+ggsave(&quot;uber_forecast_2027_R.png&quot;, p, width = 10, height = 5.5, dpi = 120, bg = &quot;white&quot;)</pre></details><details><summary>Power BI: dashboard measures (DAX)<span>38 lines</span></summary><button type="button" data-c="fd">Copy code</button><pre id="fd" tabindex="0">2027 forecast =
+    AVERAGE(&#x27;Forecast&#x27;[Forecast trips])
+
+2027 low =
+    AVERAGE(&#x27;Forecast&#x27;[Low trips])
+
+2027 high =
+    AVERAGE(&#x27;Forecast&#x27;[High trips])
+
+2026 trips per day =
+    AVERAGE(&#x27;Forecast&#x27;[2026 trips])
+
+2027 total trips =
+    SUM(&#x27;Forecast&#x27;[Forecast month total])
+
+2026 total trips =
+    SUM(&#x27;Forecast&#x27;[2026 month total])
+
+Total trips (M) =
+    FORMAT(DIVIDE([2027 total trips], 1000000), &quot;0.0&quot;) &amp; &quot;M&quot;
+
+Growth on 2026 =
+    DIVIDE([2027 total trips] - [2026 total trips], [2026 total trips])
+
+Likely range =
+    FORMAT(DIVIDE(SUM(&#x27;Forecast&#x27;[Low month total]), 1000000), &quot;0&quot;) &amp; &quot;M to &quot; &amp; FORMAT(DIVIDE(SUM(&#x27;Forecast&#x27;[High month total]), 1000000), &quot;0&quot;) &amp; &quot;M&quot;
+
+Busiest month =
+    MAXX(TOPN(1, &#x27;Forecast&#x27;, &#x27;Forecast&#x27;[Forecast trips], DESC), &#x27;Forecast&#x27;[Month])
+
+Quietest month =
+    MAXX(TOPN(1, &#x27;Forecast&#x27;, &#x27;Forecast&#x27;[Forecast trips], ASC), &#x27;Forecast&#x27;[Month])
+
+Actual (Uber + Lyft) =
+    CALCULATE(AVERAGE(&#x27;History&#x27;[Trips per day]), &#x27;History&#x27;[Type] &lt;&gt; &quot;Forecast&quot;)
+
+Forecast (Uber + Lyft) =
+    CALCULATE(AVERAGE(&#x27;History&#x27;[Trips per day]), &#x27;History&#x27;[Type] = &quot;Forecast&quot;)</pre></details></div></div></div></section>
+
+<section class="band soft" id="skills"><div class="in"><h2>Skills this work shows</h2><div class="steps">
+<div><h3>Python</h3><p>pandas, NumPy, Matplotlib, Seaborn, Folium, Basemap, scikit-learn, XGBoost, Jupyter and Google Colab</p></div>
+<div><h3>R</h3><p>tidyverse, dplyr, ggplot2, lubridate and ggthemes, in RStudio</p></div>
+<div><h3>Power BI</h3><p>Interactive dashboards with headline figures, filters, trend lines and breakdowns</p></div>
+<div><h3>Data preparation</h3><p>Joining files, checking quality and building new features across millions of rows</p></div>
+<div><h3>Machine learning</h3><p>Regression, tree-based models, clustering, and judging models on several error measures</p></div>
+<div><h3>Research and writing</h3><p>Literature review, method design, and explaining results to people who don't work with data</p></div></div></div></section></main>
+
+<section class="band dark" id="about"><div class="in two"><h2 style="font-size:clamp(32px,4.6vw,48px);margin:0">About me</h2><div><p style="font-size:20px">I'm Chuba Aniwetalu Ogugua, a programmer and data analyst. I like questions where the answer is buried in a lot of messy records.</p><p>I work from the raw data up: clean it, look at it from several angles, test more than one method, then explain what it means and how far to trust it.</p></div></div></section>
+<style>.hi{background:#ff6a45;color:#111}.hi h2{font-size:clamp(32px,4.6vw,48px);margin:0}.hi dl{margin:0;display:grid;gap:22px}.hi dt{font-size:15px}.hi dd{margin:2px 0 0;font-size:clamp(18px,2.4vw,24px);font-weight:700;overflow-wrap:anywhere}.hi dd a{display:inline-block;padding:8px 0}.hi button{background:#111;color:#fff;margin:6px 0 0}</style>
+<section class="band hi" id="contact"><div class="in two"><h2>Get in touch</h2><dl><div><dt>Email</dt><dd><a id="em" href="mailto:Chubaaogugua@gmail.com">Chubaaogugua@gmail.com</a><br><button type="button" id="ce">Copy email</button></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/chuba-ogugua-1a5867368">linkedin.com/in/chuba-ogugua-1a5867368</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/chubaogugua">github.com/chubaogugua</a></dd></div></dl></div></section>
+<footer class="band dark" style="padding-block:28px;border-top:1px solid #3a3836"><div class="in"><p style="font-size:14px;color:#c9c4bb;max-width:90ch;margin:0">Data: <a href="https://github.com/fivethirtyeight/uber-tlc-foil-response">FiveThirtyEight</a> (2014 and 2015 Uber records), <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC Taxi &amp; Limousine Commission</a> (2022 to 2026), <a href="https://github.com/maurosimoes78/uber-trips-analysis">uber-trips-analysis</a> (Uber-only monthly counts) and <a href="https://automarketplace.substack.com">AutoMarketplace</a> (August and September 2026). Independent work, not affiliated with Uber.</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),H=[[248, 144, 113, 240, 371, 578, 913, 1198, 1126, 854, 780, 782, 788, 899, 1083, 1259, 1491, 1616, 1423, 1314, 1263, 1112, 775, 454], [231, 130, 95, 166, 280, 527, 995, 1356, 1257, 927, 877, 877, 883, 1077, 1291, 1531, 1802, 2056, 1859, 1659, 1654, 1478, 1026, 551], [294, 166, 121, 187, 289, 531, 1036, 1404, 1301, 986, 950, 960, 982, 1122, 1352, 1669, 1949, 2140, 2028, 1808, 1837, 1714, 1264, 698], [357, 203, 143, 217, 327, 545, 1041, 1425, 1363, 1070, 995, 999, 1018, 1186, 1412, 1709, 1945, 2181, 2147, 1996, 2000, 1998, 1700, 1068], [528, 314, 206, 267, 339, 517, 900, 1233, 1212, 970, 930, 969, 996, 1167, 1393, 1680, 1853, 1998, 2106, 1908, 1675, 1859, 1900, 1587], [1063, 738, 489, 367, 263, 272, 330, 424, 554, 680, 792, 874, 935, 1024, 1208, 1491, 1674, 1648, 1765, 1581, 1489, 1686, 1844, 1661], [1264, 885, 594, 408, 245, 237, 254, 336, 466, 631, 763, 879, 920, 1016, 1083, 1197, 1271, 1212, 1088, 998, 964, 922, 753, 468]],S=[[190,1132],[225,1765],[3427,29421],[945,7679],[1228,9537],[870,6903],[785,4768],[1137,7065],[175,875],[890,5506],[196,1001],[3147,19974],[201,1526],[1188,10664],[818,7432],[915,8010],[173,1088],[3215,29729],[147,791],[812,5621],[746,5223],[183,993],[1088,7729],[2862,20441],[194,984],[951,6012],[1218,7899],[3387,20926],[907,5798],[227,1133],[3473,25301],[1022,7491],[1336,10128],[234,1376],[218,1314],[933,6816],[1363,11528],[1039,9078],[3603,29949],[248,1704],[217,1446],[974,8397],[262,1911],[1070,10050],[238,1772],[1135,10416],[3831,33802],[1463,13462],[1455,13165],[224,1560],[3820,33517],[1140,10477],[1070,9538],[280,2039],[1057,11629],[1331,13856],[949,10287],[206,1646],[3558,38864],[245,2202],[220,1672],[832,7176],[943,8461],[3186,27681],[1228,10932],[162,1104],[3499,26852],[279,1711],[217,1399],[964,7915],[1082,9107],[1323,10662],[258,1697],[975,8713],[1342,11825],[234,1652],[3658,29983],[1092,9629],[3736,29550],[271,1600],[1030,8870],[233,1582],[1405,11965],[1174,9762],[237,1636],[1208,10391],[1457,12539],[270,1797],[3840,31214],[1068,9152],[1445,12977],[290,2082],[3975,34822],[1250,11280],[234,1481],[1079,9838],[974,9546],[201,1281],[1137,11382],[252,2160],[1306,12676],[3657,36318],[177,1521],[869,9443],[248,2287],[3290,35182],[1056,11161],[1223,12879],[883,7028],[992,7775],[238,1568],[2958,22750],[168,1025],[706,5609],[944,7206],[1151,8496],[221,1310],[3654,26137],[272,1608],[1350,10015],[3718,27344],[242,1519],[1228,9472],[1035,8041],[296,1774],[1429,10997],[1471,12143],[3889,30091],[246,1551],[1071,9080],[1295,10699],[295,2038],[1093,9343],[246,1670],[299,2162],[4040,33756],[1482,13121],[1330,11767],[945,10040],[3652,39187],[211,1608],[1367,14143],[1223,13355],[245,2376],[183,1190],[3300,28066],[226,1755],[829,7219],[1046,9303],[1203,10362],[1150,7608],[860,5919],[230,1363],[3012,19940],[1084,7565],[197,1000],[600,4414],[135,921],[596,4325],[434,2957],[112,629],[1619,11998],[3692,28137],[1235,10025],[286,1913],[1356,10862],[1011,8071],[235,1438],[1474,12600],[3959,31637],[1316,11485],[295,2086],[250,1687],[1082,9499],[256,2016],[1501,14793],[1384,13852],[4124,39110],[322,2785],[1106,11167],[309,3282],[225,1892],[1394,15756],[1321,15388],[3947,44297],[1027,11642],[961,9499],[1214,12436],[193,1377],[289,2672],[1355,13458],[3740,37468],[1217,12216],[1152,11981],[275,2607],[939,9511],[3270,30761],[227,1904],[299,2410],[991,9602],[257,1915],[3674,31641],[1350,12665],[1269,11955],[3856,29994],[309,2334],[244,1639],[1311,11309],[1393,11959],[1072,9600],[1524,14499],[1418,13782],[1179,11609],[264,2022],[355,3011],[4093,35990],[1526,15417],[385,3569],[1181,11897],[261,1989],[4170,38693],[1414,14375],[1031,10512],[211,1504],[1383,13688],[1300,13450],[3849,38530],[345,3473],[3422,29692],[313,2623],[923,8129],[1256,11004],[1136,10356],[176,1196],[1312,10887],[1241,10209],[976,8135],[3543,28266],[228,1565],[388,2894],[3700,29124],[233,1555],[1364,11401],[422,3432],[1281,10536],[1029,8718],[1450,12749],[3849,31889],[255,1831],[1115,10034],[450,3778],[1396,12189],[1532,14263],[269,2092],[1468,13786],[536,4609],[1181,11640],[4137,36844],[1590,16996],[1523,16088],[4395,43561],[599,5909],[281,2408],[1216,13062],[4129,45858],[236,2055],[1111,12678],[583,6307],[1486,16999],[1428,16448],[1261,14517],[3651,41209],[1293,14662],[521,5500],[210,1996],[1003,11517],[934,9052],[207,1576],[1214,11824],[3524,33448],[1164,11323],[508,4875],[3826,32473],[241,1797],[1314,11887],[1378,12524],[1066,9463],[578,4907],[1078,9538],[1314,11724],[1394,12016],[586,5059],[3842,32317],[228,1589],[1127,11739],[250,2120],[1428,14591],[4110,39110],[663,6447],[1452,14750],[4384,44755],[1574,16856],[1186,12758],[1497,16342],[736,7824],[272,2380],[1044,12132],[1374,16149],[685,7658],[1443,16098],[238,2149],[3981,44194],[199,1312],[1248,10696],[1220,10970],[3478,30157],[909,8271],[566,5034],[966,8943],[1332,11720],[3734,31173],[1262,11714],[665,5823],[238,1844],[3965,34686],[247,1869],[1061,9954],[1346,12497],[1456,13719],[698,6390],[246,1647],[1076,9405],[706,6178],[1395,12693],[1473,12811],[3934,31957],[1134,10661],[1539,14461],[1465,13814],[243,1797],[745,6744],[4101,36091],[786,7563],[1551,14677],[1114,10755],[272,2056],[4253,38780],[1510,14975],[994,10319],[3952,39812],[1372,14022],[1386,14472],[230,1803],[747,7753]],B=[483994, 511084, 512311, 503901, 513885, 509522, 485912, 475978, 503745, 527531, 527356, 541975],DY=[31,28,31,30,31,30,31,31,30,31,30,31];
+const D=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],M="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),P=[490,506,514,512,495,508,490,477,513,525,527,542];
+$("hm").innerHTML=H.map((r,d)=>`<div>${D[d]}</div>`+r.map((v,h)=>`<i title="${D[d]} ${h}:00, ${v.toLocaleString("en-GB")} pickups" style="opacity:${(.05+.95*(v/2181)**1.25).toFixed(2)}"></i>`).join("")).join("")+"<div></div>"+["12am","6am","12pm","6pm"].map(t=>`<span>${t}</span>`).join("");
+const bars=(id,a,hot)=>{const m=Math.max(...a.map(r=>r[1]));$(id).innerHTML=a.map(([n,v],i)=>`<div class="row${hot(i)?" top":""}"><div>${n}</div><div><i style="width:${v/m*100}%"></i></div><b>${v.toLocaleString("en-GB")}</b></div>`).join("")};
+bars("mo",[["April",564516],["May",652435],["June",663844],["July",796121],["August",829275],["September",1028136]],i=>i==5);
+bars("ba",[["Weiter",1458853],["Hinter",1393113],["Schmecken",1212789],["Danach-NY",263899],["Unter",205673]],i=>i<3);
+const scat=()=>{const s=$("sc"),w=s.clientWidth,h=340,x=v=>44+v/4600*(w-54),y=v=>h-44-v/48000*(h-60);
+s.innerHTML=[0,10,20,30,40].map(v=>`<line x1="44" x2="${w-10}" y1="${y(v*1e3)}" y2="${y(v*1e3)}" stroke="var(--rule)"/><text x="36" y="${y(v*1e3)+4}" text-anchor="end">${v?v+"k":0}</text>`).join("")+[0,1000,2000,3000,4000].map(v=>`<text x="${x(v)}" y="${h-24}" text-anchor="middle">${v.toLocaleString("en-GB")}</text>`).join("")+`<text x="${w-10}" y="${h-4}" text-anchor="end">Active vehicles</text><text x="50" y="12">Trips</text>`+S.map(([a,b])=>`<circle cx="${x(a)}" cy="${y(b)}" r="4" fill="var(--hot)" fill-opacity=".5"/>`).join("")};
+const line=()=>{const s=$("fc"),g=+$("g").value,w=s.clientWidth,h=360,l=34,r=14,F=B.map(v=>v*(1+g/100)/1e3),x=i=>l+i*(w-l-r)/11,y=v=>h-30-(v-420)/220*(h-50),L=a=>a.map((v,i)=>(i?"L":"M")+x(i)+" "+y(v)).join("");
+$("gv").textContent=(g>0?"":g<0?"−":"")+Math.abs(g)+"%";$("tot").textContent=(B.reduce((t,v,i)=>t+v*(1+g/100)*DY[i],0)/1e6).toFixed(1)+" million trips";
+const up=F.map(v=>v*1.055),lo=F.map(v=>v*.945);
+s.innerHTML=[420,460,500,540,580,620].map(v=>`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="0" y="${y(v)+4}">${v}</text>`).join("")+`<path d="${L(up)}${lo.map((v,i)=>[v,i]).reverse().map(([v,i])=>"L"+x(i)+" "+y(v)).join("")}Z" fill="var(--hot)" opacity=".14"/><path d="${L(P)}" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="5 4"/><path d="${L(F)}" fill="none" stroke="var(--hot)" stroke-width="3"/>`+F.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="var(--hot)"><title>${M[i]} 2027: ${Math.round(v)},000 trips per day. 2026: ${P[i]},000</title></circle>`).join("")+M.map((m,i)=>w<520&&i%2?"":`<text x="${x(i)}" y="${h-6}" text-anchor="middle">${m}</text>`).join("")+`<text x="${x(11)}" y="${y(Math.max(F[11],542))-14}" text-anchor="end" style="font-weight:700;fill:var(--ink)">Dec 2027: ${Math.round(F[11])}</text>`};
+$("g").addEventListener("input",line);
+document.querySelectorAll("button[data-c]").forEach(b=>b.addEventListener("click",async()=>{const e=$(b.dataset.c);try{await navigator.clipboard.writeText(e.textContent);b.textContent="Copied"}catch{const r=document.createRange();r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected, now copy"}setTimeout(()=>b.textContent="Copy code",2000)}));
+$("ce").addEventListener("click",async()=>{const b=$("ce");try{await navigator.clipboard.writeText($("em").textContent);b.textContent="Copied"}catch{const r=document.createRange();r.selectNodeContents($("em"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected, now copy"}setTimeout(()=>b.textContent="Copy email",2000)});
+const ro=new ResizeObserver(()=>{scat();line()});ro.observe($("fc"));
+line();
+}</script></body></html>
