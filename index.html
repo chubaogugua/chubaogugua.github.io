@@ -1545,7 +1545,1459 @@ Forecast (Uber + Lyft) =
 <p>I took an existing five-page vintage clothing site, then repaired and improved it. The shop is a practice project, built with HTML, CSS and JavaScript.</p>
 <div class="steps" style="margin-top:28px"><div><h3>Working shopping bag</h3><p>Items can be added and removed, and the bag stays the same on every page.</p></div>
 <div><h3>Pictures that enlarge</h3><p>Tapping a picture opens a bigger version without leaving the page.</p></div>
-<div><h3>Fits any screen</h3><p>All five pages work on phones and computers.</p></div></div></div></section>
+<div><h3>Fits any screen</h3><p>All five pages work on phones and computers.</p></div></div>
+<div style="margin-top:44px"><h3>Read the code</h3><p class="note" style="margin:0 0 14px">The site as it is now, after the repairs</p><details><summary>JavaScript: bag, pictures and contact form<span>140 lines</span></summary><button type="button" data-c="sj">Copy code</button><pre id="sj" tabindex="0">// Put the shop&#x27;s email address between the quotes to make the contact form
+// open a ready-written email. While it is empty, the form runs as a demo.
+const SHOP_EMAIL = &quot;&quot;;
+
+// ---------- Saving the bag, so it stays the same on every page ----------
+let bag = {};
+try {
+  bag = JSON.parse(localStorage.getItem(&quot;bag&quot;)) || {};
+} catch (error) {
+  bag = {};
+}
+
+function saveBag() {
+  try {
+    localStorage.setItem(&quot;bag&quot;, JSON.stringify(bag));
+  } catch (error) {
+    // Storage is blocked: the bag still works until the page is closed
+  }
+}
+
+// ---------- Pop-up windows ----------
+function makeDialog(className, label) {
+  const dialog = document.createElement(&quot;dialog&quot;);
+  dialog.className = className;
+  dialog.setAttribute(&quot;aria-label&quot;, label);
+  document.body.append(dialog);
+  dialog.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.target === dialog || event.target.closest(&quot;.close&quot;)) dialog.close();
+  });
+  return dialog;
+}
+
+// ---------- Bag ----------
+const bagPanel = makeDialog(&quot;bag-panel&quot;, &quot;Your bag&quot;);
+bagPanel.innerHTML = `
+  &lt;h2&gt;Your Bag&lt;/h2&gt;
+  &lt;ul&gt;&lt;/ul&gt;
+  &lt;div class=&quot;buttons&quot;&gt;
+    &lt;a class=&quot;btn-medium enquire&quot; href=&quot;contact.html#bag&quot;&gt;Ask about these items&lt;/a&gt;
+    &lt;button class=&quot;btn-medium close&quot; type=&quot;button&quot;&gt;Close&lt;/button&gt;
+  &lt;/div&gt;`;
+
+function showBag() {
+  const names = Object.keys(bag);
+  const list = bagPanel.querySelector(&quot;ul&quot;);
+  list.textContent = names.length ? &quot;&quot; : &quot;Your bag is empty.&quot;;
+  names.forEach((name) =&gt; {
+    const row = document.createElement(&quot;li&quot;);
+    const text = document.createElement(&quot;span&quot;);
+    text.textContent = name + &quot; x &quot; + bag[name];
+    row.append(text, changeButton(name, -1, &quot;\u2212&quot;), changeButton(name, 1, &quot;+&quot;));
+    list.append(row);
+  });
+  bagPanel.querySelector(&quot;.enquire&quot;).hidden = names.length === 0;
+  const total = names.reduce((sum, name) =&gt; sum + bag[name], 0);
+  document.querySelector(&quot;.bag-count&quot;).textContent = total;
+}
+
+function changeButton(name, amount, symbol) {
+  const button = document.createElement(&quot;button&quot;);
+  button.type = &quot;button&quot;;
+  button.textContent = symbol;
+  button.setAttribute(&quot;aria-label&quot;, (amount &gt; 0 ? &quot;Add one &quot; : &quot;Remove one &quot;) + name);
+  button.addEventListener(&quot;click&quot;, (event) =&gt; {
+    event.stopPropagation();
+    changeBag(name, amount);
+  });
+  return button;
+}
+
+function changeBag(name, amount) {
+  bag[name] = (bag[name] || 0) + amount;
+  if (bag[name] &lt; 1) delete bag[name];
+  saveBag();
+  showBag();
+}
+
+document.querySelectorAll(&quot;.buy&quot;).forEach((button) =&gt; {
+  button.addEventListener(&quot;click&quot;, () =&gt; {
+    changeBag(button.closest(&quot;.design__item&quot;).querySelector(&quot;h3&quot;).textContent, 1);
+    bagPanel.showModal();
+  });
+});
+
+document.querySelector(&quot;.bag-button&quot;).addEventListener(&quot;click&quot;, () =&gt; bagPanel.showModal());
+
+// ---------- Tap a picture to see it bigger ----------
+const viewer = makeDialog(&quot;viewer&quot;, &quot;Larger picture&quot;);
+viewer.innerHTML = &#x27;&lt;img alt=&quot;&quot;&gt;&lt;button class=&quot;btn-medium close&quot; type=&quot;button&quot;&gt;Close&lt;/button&gt;&#x27;;
+
+document.querySelectorAll(&quot;.zoom&quot;).forEach((link) =&gt; {
+  link.addEventListener(&quot;click&quot;, (event) =&gt; {
+    event.preventDefault();
+    const picture = viewer.querySelector(&quot;img&quot;);
+    const small = link.querySelector(&quot;img&quot;);
+    picture.src = link.href;
+    picture.alt = small ? small.alt : link.textContent;
+    viewer.showModal();
+  });
+});
+
+// ---------- Read More ----------
+const readMore = document.querySelector(&quot;#select-more&quot;);
+if (readMore) {
+  const label = document.querySelector(&quot;.select&quot;);
+  const update = () =&gt; { label.textContent = readMore.checked ? &quot;Read Less \u2212&quot; : &quot;Read More +&quot;; };
+  readMore.addEventListener(&quot;change&quot;, update);
+  update();
+}
+
+// ---------- Contact form ----------
+const form = document.querySelector(&quot;.contact__form&quot;);
+if (form) {
+  const status = form.querySelector(&quot;.form-status&quot;);
+
+  // Arriving from the bag: start the message with the chosen items
+  if (location.hash === &quot;#bag&quot; &amp;&amp; Object.keys(bag).length) {
+    form.elements.message.value = &quot;I&#x27;m interested in:\n&quot; + Object.keys(bag).map((name) =&gt; &quot;- &quot; + name + &quot; x &quot; + bag[name]).join(&quot;\n&quot;);
+  }
+
+  form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+    event.preventDefault();
+    const wrong = [...form.elements].find((field) =&gt; !field.checkValidity());
+    if (wrong) {
+      status.textContent = wrong.name === &quot;email&quot; ? &quot;Please enter a full email address, like name@example.com.&quot; : &quot;Please fill in your &quot; + wrong.name + &quot;.&quot;;
+      wrong.focus();
+      return;
+    }
+    if (SHOP_EMAIL) {
+      const text = form.elements.message.value + &quot;\n\nFrom: &quot; + form.elements.name.value + &quot; (&quot; + form.elements.email.value + &quot;)&quot;;
+      location.href = &quot;mailto:&quot; + SHOP_EMAIL + &quot;?subject=&quot; + encodeURIComponent(&quot;Sleek Vintage enquiry&quot;) + &quot;&amp;body=&quot; + encodeURIComponent(text);
+      status.textContent = &quot;Your email app should open with the message ready to send.&quot;;
+    } else {
+      status.textContent = &quot;The form works. This is a demo, so nothing was sent.&quot;;
+      form.reset();
+    }
+  });
+}
+
+showBag();</pre></details><details><summary>HTML: home page<span>269 lines</span></summary><button type="button" data-c="sh">Copy code</button><pre id="sh" tabindex="0">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+
+    &lt;!-- Set up css --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot; /&gt;
+    &lt;script src=&quot;./script.js&quot; defer&gt;&lt;/script&gt;
+    &lt;title&gt;Sleek Vintage&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+    &lt;!-- Navigation Menu Section--&gt;
+    &lt;nav class=&quot;nav&quot; aria-label=&quot;Main&quot;&gt;
+      &lt;a class=&quot;nav__logo&quot; href=&quot;index.html&quot;&gt;
+        &lt;img src=&quot;./images/logo_large.png&quot; alt=&quot;Sleek Vintage home&quot; /&gt;
+      &lt;/a&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;index.html&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;about.html&quot;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;gallery.html&quot;&gt;Gallery&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;store.html&quot;&gt;Stores&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;contact.html&quot;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button class=&quot;bag-button&quot; type=&quot;button&quot;&gt;Bag (&lt;span class=&quot;bag-count&quot;&gt;0&lt;/span&gt;)&lt;/button&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;!--Main Header Section--&gt;
+     &lt;header class=&quot;header&quot;&gt;
+      &lt;div class=&quot;header__img&quot;&gt;&lt;/div&gt;
+      &lt;h1&gt;We Love&lt;i class=&quot;fas fa-heart&quot;&gt;&lt;/i&gt; Vintage Clothes&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;!--Clothes Design Section--&gt;
+    &lt;main&gt;
+      &lt;section id=&quot;design&quot; class=&quot;design&quot;&gt;
+        &lt;div class=&quot;design__header&quot;&gt;
+          &lt;h2 class=&quot;section__heading design__heading&quot;&gt;Our Vintage Clothing Collections&lt;/h2&gt;
+          &lt;p class=&quot;section__info design__info&quot;&gt;
+            Welcome to Sleek Vintage. I love finding clothes with a bit of character, and bringing together pieces that are easy to wear and stand out from the crowd. Have a look through the collection and see if you find something you love.
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+
+        &lt;!--Clothes Store Section--&gt;
+        &lt;div class=&quot;design-wrapper&quot;&gt;
+
+          &lt;!--Section 1--&gt;
+          &lt;div class=&quot;design__item&quot;&gt;
+            &lt;figure&gt;
+              &lt;a class=&quot;zoom&quot; href=&quot;./images/fashion-outdoor.jpg&quot;&gt;
+                &lt;img
+                  src=&quot;./images/fashion-outdoor.jpg&quot;
+                  alt=&quot;Woman in yellow outfit&quot;
+                /&gt;
+              &lt;/a&gt;
+            &lt;/figure&gt;
+
+            &lt;h3&gt;Vintage T-Shirt&lt;/h3&gt;
+            &lt;p&gt;
+             Take a look through our vintage T-shirts. They’re easy to style, work for all sorts of occasions and give pre-loved clothes a new lease of life.
+            &lt;/p&gt;
+            &lt;button class=&quot;btn-medium buy&quot; type=&quot;button&quot;&gt;Buy Now&lt;/button&gt;
+          &lt;/div&gt;
+
+          &lt;!--Section 2--&gt;
+          &lt;div class=&quot;design__item&quot;&gt;
+            &lt;figure&gt;
+              &lt;a class=&quot;zoom&quot; href=&quot;./images/fashion-indoor.jpg&quot;&gt;
+                &lt;img
+                  src=&quot;./images/fashion-indoor.jpg&quot;
+                  alt=&quot;Woman in comfortable gray clothes&quot;
+                /&gt;
+              &lt;/a&gt;
+            &lt;/figure&gt;
+
+            &lt;h3&gt;Vintage Dress&lt;/h3&gt;
+            &lt;p&gt;
+              Choosing vintage or second-hand means giving clothes another chance instead of letting them go to waste. Sizes can vary between pieces, so check the measurements before you buy.
+            &lt;/p&gt;
+            &lt;button class=&quot;btn-medium buy&quot; type=&quot;button&quot;&gt;Buy Now&lt;/button&gt;
+          &lt;/div&gt;
+
+          &lt;!--Section 3--&gt;
+          &lt;div class=&quot;design__item&quot;&gt;
+            &lt;figure&gt;
+              &lt;a class=&quot;zoom&quot; href=&quot;./images/fashion-classy.jpg&quot;&gt;
+                &lt;img
+                  src=&quot;./images/fashion-classy.jpg&quot;
+                  alt=&quot;Woman in classic outfit&quot;
+                /&gt;
+              &lt;/a&gt;
+            &lt;/figure&gt;
+
+            &lt;h3&gt;Vintage Finds&lt;/h3&gt;
+            &lt;p&gt;
+              Whether you like vintage labels, unusual finds or simply want to shop a little more sustainably, there’s plenty to explore. Each piece has its own look and story.
+            &lt;/p&gt;
+            &lt;button class=&quot;btn-medium buy&quot; type=&quot;button&quot;&gt;Buy Now&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+
+      &lt;!--Center Image Section--&gt;
+      &lt;div class=&quot;transition&quot;&gt;
+        &lt;h2&gt;A Love for Vintage Fashion&lt;/h2&gt;
+      &lt;/div&gt;
+
+      &lt;!--Gallery Section--&gt;
+      &lt;section id=&quot;merch&quot; class=&quot;merch&quot;&gt;
+        &lt;div class=&quot;merch__header&quot;&gt;
+          &lt;h2&gt;Take a Look Through the Gallery&lt;/h2&gt;
+          &lt;hr /&gt;
+          &lt;p class=&quot;section__info&quot;&gt;
+            Have a look at our latest finds, from vintage denim and leather to sportswear, streetwear and accessories. There’s always something different to discover.
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;a class=&quot;item item-1 zoom&quot; href=&quot;./images/grid-1.jpg&quot;&gt;Sweatshirts &amp;amp; Hoodies&lt;/a&gt;
+        &lt;a class=&quot;item item-2 zoom&quot; href=&quot;./images/grid-2.jpg&quot;&gt;Ties &amp;amp; Bowties&lt;/a&gt;
+        &lt;a class=&quot;item item-3 zoom&quot; href=&quot;./images/grid-3.jpg&quot;&gt;Coat Fashion Sale&lt;/a&gt;
+        &lt;a class=&quot;item item-4 zoom&quot; href=&quot;./images/grid-4.jpg&quot;&gt;T-Shirts &amp;amp; Vests&lt;/a&gt;
+        &lt;a class=&quot;item item-5 zoom&quot; href=&quot;./images/grid-5.jpg&quot;&gt;Vintage Accessories&lt;/a&gt;
+        &lt;a class=&quot;item item-6 zoom&quot; href=&quot;./images/grid-6.jpg&quot;&gt;Summer Fashion&lt;/a&gt;
+        &lt;a class=&quot;item item-7 zoom&quot; href=&quot;./images/grid-7.jpg&quot;&gt;All Accessories&lt;/a&gt;
+      &lt;/section&gt;
+
+      &lt;!--Second Center Image--&gt;
+      &lt;div class=&quot;transition&quot;&gt;
+        &lt;h2&gt;Find Something You’ll Love&lt;/h2&gt;
+      &lt;/div&gt;
+
+      &lt;!--Events Section--&gt;
+      &lt;section id=&quot;events&quot; class=&quot;events&quot;&gt;
+        &lt;div class=&quot;events__header&quot;&gt;
+          &lt;h2 class=&quot;section__heading events__heading&quot;&gt;Upcoming Events&lt;/h2&gt;
+          &lt;p class=&quot;section__info events__info&quot;&gt;
+            We already have five high street stores, and hope to open more in the future.
+
+You can find more details about our stores here.
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;events-wrapper&quot;&gt;
+          &lt;div class=&quot;events__item&quot; tabindex=&quot;0&quot;&gt;
+            &lt;div class=&quot;events__item-inner&quot;&gt;
+              &lt;div class=&quot;events__item-front events__item-front-1&quot;&gt;
+                &lt;h3&gt;12.07.2023&lt;/h3&gt;
+                &lt;h4&gt;FREE WORLDWIDE DELIVERY&lt;/h4&gt;
+                &lt;p&gt;
+UPGRADE ALL YOUR PURCHASES TO £100 &amp;amp; OVER FOR FREE WORLDWIDE DELIVERY
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;events__item-back&quot;&gt;
+                &lt;img
+                  src=&quot;./images/events-1.jpg&quot;
+                  alt=&quot;an image of our model at the upcoming event&quot;
+                /&gt;
+                &lt;h3&gt;SECONDHAND MARKET&lt;/h3&gt;
+                &lt;p&gt;
+                  Our items are second-hand and can be resold or passed on when you’re ready for something new.
+                &lt;/p&gt;
+                &lt;a class=&quot;btn-medium&quot; href=&quot;store.html&quot;&gt;Buy Now&lt;/a&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;events__item&quot; tabindex=&quot;0&quot;&gt;
+            &lt;div class=&quot;events__item-inner&quot;&gt;
+              &lt;div class=&quot;events__item-front events__item-front-2&quot;&gt;
+                &lt;h3&gt;12.07.2023&lt;/h3&gt;
+                &lt;h4&gt;PARTNERSHIPS&lt;/h4&gt;
+                &lt;p&gt;
+                  Any brands shown are not affiliated with or partners of Sleek Vintage.
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;events__item-back&quot;&gt;
+                &lt;img
+                  src=&quot;./images/events-2.jpg&quot;
+                  alt=&quot;an image of our model at the upcoming event&quot;
+                /&gt;
+                &lt;h3&gt;VINTAGE WEARS&lt;/h3&gt;
+                &lt;p&gt;
+                  Explore vintage sportswear, homewear and plenty more.
+                &lt;/p&gt;
+                &lt;a class=&quot;btn-medium&quot; href=&quot;store.html&quot;&gt;Buy Now&lt;/a&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;events__item&quot; tabindex=&quot;0&quot;&gt;
+            &lt;div class=&quot;events__item-inner&quot;&gt;
+              &lt;div class=&quot;events__item-front events__item-front-3&quot;&gt;
+                &lt;h3&gt;12.07.2023&lt;/h3&gt;
+                &lt;h4&gt;VIOLATION&lt;/h4&gt;
+                &lt;p&gt;
+                  We respect the intellectual property rights of brands and creators.
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;events__item-back&quot;&gt;
+                &lt;img
+                  src=&quot;./images/events-3.jpg&quot;
+                  alt=&quot;an image of our model at the upcoming event&quot;
+                /&gt;
+                &lt;h3&gt;ACCESSORIES&lt;/h3&gt;
+                &lt;p&gt;
+                  Our accessories are pre-loved and second-hand. 
+                &lt;/p&gt;
+                &lt;a class=&quot;btn-medium&quot; href=&quot;store.html&quot;&gt;Buy Now&lt;/a&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;!--3rd Center Image--&gt;
+      &lt;div class=&quot;transition&quot;&gt;
+        &lt;h2&gt;A Love for Vintage Fashion&lt;/h2&gt;
+      &lt;/div&gt;
+
+      &lt;!--About Us Section--&gt;
+      &lt;section id=&quot;about&quot; class=&quot;about&quot;&gt;
+        &lt;div class=&quot;about__header&quot;&gt;
+          &lt;h2 class=&quot;section__heading about__heading&quot;&gt;About Us&lt;/h2&gt;
+          &lt;p class=&quot;section__info events__info&quot;&gt;
+          Good customer service matters to us. If you have a question or need a hand choosing something, we’re happy to help. We want you to enjoy what you buy and feel confident wearing it.
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;selection&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; id=&quot;select-more&quot; name=&quot;select-more&quot; /&gt;
+          &lt;label for=&quot;select-more&quot; class=&quot;select&quot;&gt;Read More +&lt;/label&gt;
+          &lt;p class=&quot;content&quot;&gt;
+            We have built up a collection of pieces from different eras, with new finds to look through. Take a look around and see what catches your eye.
+          &lt;/p&gt;
+          &lt;p class=&quot;content&quot;&gt;
+            We think the way people shop for clothes is changing. More of us are thinking about where our clothes come from, how they’re made and how long we’ll wear them.
+          &lt;/p&gt;
+          &lt;p class=&quot;content&quot;&gt;
+            We believe in circular fashion. In quality clothing that can have three or more lives.  In choosing clothing that’s unique, individual. This is our movement, standing against fast fashion and its effect on the world.
+            Through teaching and the development of more conscious consumers, we believe wardrobes of the near future will be full of recycled and remade clothes &amp;amp; accessories. Stigma no more.
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;!--Footer Section--&gt;
+    &lt;footer class=&quot;footer&quot;&gt;
+      &lt;p class=&quot;copyright&quot;&gt;Copyright &amp;copy; 2023 || Sleek Vintage Clothes&lt;/p&gt;
+
+      &lt;div class=&quot;socials&quot;&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href=&quot;https://www.facebook.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Facebook&quot;&gt;
+            &lt;i class=&quot;fab fa-facebook-square&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;https://www.instagram.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Instagram&quot;&gt;
+            &lt;i class=&quot;fab fa-instagram-square&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;https://x.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Twitter&quot;&gt;
+            &lt;i class=&quot;fab fa-twitter-square&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></details><details><summary>HTML: store page<span>123 lines</span></summary><button type="button" data-c="ss">Copy code</button><pre id="ss" tabindex="0">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+
+    &lt;!-- Set up css --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot; /&gt;
+    &lt;script src=&quot;./script.js&quot; defer&gt;&lt;/script&gt;
+    &lt;title&gt;Stores | Sleek Vintage&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+    &lt;!-- Navigation Menu Section--&gt;
+    &lt;nav class=&quot;nav&quot; aria-label=&quot;Main&quot;&gt;
+      &lt;a class=&quot;nav__logo&quot; href=&quot;index.html&quot;&gt;
+        &lt;img src=&quot;./images/logo_large.png&quot; alt=&quot;Sleek Vintage home&quot; /&gt;
+      &lt;/a&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;about.html&quot;&gt;About Us&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;gallery.html&quot;&gt;Gallery&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;store.html&quot; aria-current=&quot;page&quot;&gt;Stores&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;nav__item&quot; href=&quot;contact.html&quot;&gt;Contact Us&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button class=&quot;bag-button&quot; type=&quot;button&quot;&gt;Bag (&lt;span class=&quot;bag-count&quot;&gt;0&lt;/span&gt;)&lt;/button&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+
+      &lt;!--Center Image Section--&gt;
+      &lt;div class=&quot;transition&quot;&gt;
+        &lt;h2&gt;Our Online Store&lt;/h2&gt;
+      &lt;/div&gt;
+
+      &lt;!--Store Section--&gt;
+      &lt;section id=&quot;store&quot; class=&quot;store&quot;&gt;
+        &lt;div class=&quot;store__header&quot;&gt;
+          &lt;h2&gt;Our Vintage Clothing Collections&lt;/h2&gt;
+          &lt;hr /&gt;
+          &lt;br&gt;
+          &lt;!--Clothes Store Section--&gt;
+        &lt;div class=&quot;design-wrapper&quot;&gt;
+
+          &lt;!--Section 1--&gt;
+          &lt;div class=&quot;design__item&quot;&gt;
+            &lt;figure&gt;
+              &lt;a class=&quot;zoom&quot; href=&quot;./images/fashion-outdoor.jpg&quot;&gt;
+                &lt;img
+                  src=&quot;./images/fashion-outdoor.jpg&quot;
+                  alt=&quot;Woman in yellow outfit&quot;
+                /&gt;
+              &lt;/a&gt;
+            &lt;/figure&gt;
+
+            &lt;h3&gt;Vintage T-Shirt&lt;/h3&gt;
+            &lt;p&gt;
+              Take a look through our vintage T-shirts. They’re easy to style, work for all sorts of occasions and give pre-loved clothes a new lease of life.
+            &lt;/p&gt;
+            &lt;button class=&quot;btn-medium buy&quot; type=&quot;button&quot;&gt;Buy Now&lt;/button&gt;
+          &lt;/div&gt;
+
+          &lt;!--Section 2--&gt;
+          &lt;div class=&quot;design__item&quot;&gt;
+            &lt;figure&gt;
+              &lt;a class=&quot;zoom&quot; href=&quot;./images/fashion-indoor.jpg&quot;&gt;
+                &lt;img
+                  src=&quot;./images/fashion-indoor.jpg&quot;
+                  alt=&quot;Woman in comfortable gray clothes&quot;
+                /&gt;
+              &lt;/a&gt;
+            &lt;/figure&gt;
+
+            &lt;h3&gt;Vintage Dress&lt;/h3&gt;
+            &lt;p&gt;
+              Choosing vintage or second-hand means giving clothes another chance instead of letting them go to waste. Sizes can vary between pieces, so check the measurements before you buy.
+            &lt;/p&gt;
+            &lt;button class=&quot;btn-medium buy&quot; type=&quot;button&quot;&gt;Buy Now&lt;/button&gt;
+          &lt;/div&gt;
+
+          &lt;!--Section 3--&gt;
+          &lt;div class=&quot;design__item&quot;&gt;
+            &lt;figure&gt;
+              &lt;a class=&quot;zoom&quot; href=&quot;./images/fashion-classy.jpg&quot;&gt;
+                &lt;img
+                  src=&quot;./images/fashion-classy.jpg&quot;
+                  alt=&quot;Woman in classic outfit&quot;
+                /&gt;
+              &lt;/a&gt;
+            &lt;/figure&gt;
+
+            &lt;h3&gt;Vintage Finds&lt;/h3&gt;
+            &lt;p&gt;
+              Have a look at our latest finds, from vintage denim and leather to sportswear, streetwear and accessories. There’s always something different to discover.
+            &lt;/p&gt;
+            &lt;button class=&quot;btn-medium buy&quot; type=&quot;button&quot;&gt;Buy Now&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;!--Footer Section--&gt;
+    &lt;footer class=&quot;footer&quot;&gt;
+      &lt;p class=&quot;copyright&quot;&gt;Copyright &amp;copy; 2023 || Sleek Vintage Clothes&lt;/p&gt;
+
+      &lt;div class=&quot;socials&quot;&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href=&quot;https://www.facebook.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Facebook&quot;&gt;
+            &lt;i class=&quot;fab fa-facebook-square&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;https://www.instagram.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Instagram&quot;&gt;
+            &lt;i class=&quot;fab fa-instagram-square&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;https://x.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Twitter&quot;&gt;
+            &lt;i class=&quot;fab fa-twitter-square&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></details><details><summary>CSS: design and phone layout<span>923 lines</span></summary><button type="button" data-c="sc">Copy code</button><pre id="sc" tabindex="0">/* Fonts and icons, saved in the fonts folder */
+@font-face { font-family: &quot;Oswald&quot;; src: url(&quot;./fonts/oswald.woff2&quot;) format(&quot;woff2&quot;); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: &quot;FA Brands&quot;; src: url(&quot;./fonts/fa-brands-400.woff2&quot;) format(&quot;woff2&quot;); }
+@font-face { font-family: &quot;FA Solid&quot;; src: url(&quot;./fonts/fa-solid-900.woff2&quot;) format(&quot;woff2&quot;); font-weight: 900; }
+
+.fab, .fas { display: inline-block; font-style: normal; line-height: 1; }
+.fab { font-family: &quot;FA Brands&quot;; font-weight: 400; }
+.fas { font-family: &quot;FA Solid&quot;; font-weight: 900; }
+.fa-heart::before { content: &quot;\f004&quot;; }
+.fa-facebook-square::before { content: &quot;\f082&quot;; }
+.fa-instagram-square::before { content: &quot;\e055&quot;; }
+.fa-twitter-square::before { content: &quot;\f081&quot;; }
+
+:root {
+  font-size: 62.5%;
+  --font-section-heading: 4rem;
+  --font-section-info: 2rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 1.6rem;
+  background-color: #e3e3e3;
+}
+
+h1, h2, h3 {
+  font-family: &quot;Oswald&quot;, sans-serif;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Header Section */
+
+.header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  text-align: center;
+}
+
+.header &gt; h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 600;
+  font-size: 12rem;
+  letter-spacing: 0.3rem;
+  text-shadow: 0.2rem 0.3rem 0.5rem rgba(0, 0, 0, 0.4);
+}
+
+.header i {
+  color: rgb(218, 22, 22);
+  font-size: 8rem;
+}
+
+.header__img {
+  background: linear-gradient(315deg, rgba(0, 0, 0, 0.692), rgba(0, 0, 0, 0.2)),
+    url(./images/header-img.jpg) center;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 0.9;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Navbar */
+
+.nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  box-shadow: 0 0.2rem 0.3rem rgba(26, 3, 3, 0.979);
+  background: linear-gradient(145deg, rgb(219, 219, 223), rgb(223, 215, 215));
+  z-index: 9000;
+}
+
+.nav img {
+  height: 3.5rem;
+  margin-left: 2rem;
+}
+
+.nav &gt; ul {
+  display: flex;
+  font-size: 2rem;
+  margin-right: 5rem;
+}
+
+.nav__item {
+  margin-right: 2rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.5s ease-in-out;
+}
+
+.nav__item:hover {
+  border-bottom: 2px solid rgb(211, 10, 10);
+}
+
+.nav__item:active {
+  border-bottom: 2px solid red;
+}
+
+/* Design Section */
+
+.design {
+  text-align: center;
+  padding: 6rem 2rem 10rem 2rem;
+}
+
+.design__header {
+  display: inline-block;
+  width: 60%;
+}
+
+.section__heading {
+  font-size: var(--font-section-heading);
+  text-shadow: 0.2rem 0.3rem 0.4rem rgba(0, 0, 0, 0.3);
+}
+
+.section__info {
+  font-size: var(--font-section-info);
+  line-height: 2.5rem;
+  text-shadow: 0.2rem 0.3rem 0.4rem rgba(0, 0, 0, 0.3);
+}
+
+.design__info {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid black;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+.design-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.design-wrapper &gt; :not(:last-child) {
+  margin-right: 2rem;
+}
+
+
+
+.design__item {
+  width: 30rem;
+  height: 68rem;
+  box-shadow: 0.1rem 0.5rem 0.4rem rgba(104, 26,26, 0.4);
+}
+
+.design__item img {
+  width: 100%;
+  height: 42rem;
+}
+
+.design__item &gt; h3 {
+  font-size: 2.5rem;
+  margin-top: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.design__item &gt; p {
+  padding: 0 0.5rem;
+  font-size: 1.7rem;
+  line-height: 2rem;
+  margin-bottom: 2rem;
+}
+
+.btn-medium {
+  width: 12rem;
+  height: 4rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0.2rem 0.4rem 0.5rem rgba(0, 0, 0, 0.4);
+  padding: 1rem;
+  cursor: pointer;
+  background-color: rgba(223, 0, 37, 0.541);
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-medium:hover {
+  background-color: rgba(223, 0, 37, 0.712);
+}
+
+.btn-medium:active {
+  background-color: rgb(223, 0, 37);
+  box-shadow: 0.1rem 0.2rem 0.3rem rgba(0, 0, 0, 0.3);
+  transform: translateY(3px);
+}
+
+/* Transition */
+.transition {
+  background: linear-gradient(315deg, rgba(0, 0, 0, 0.692), rgba(0, 0, 0, 0.2)),
+    url(./images/fashion-transition-1.png) center;
+    background-size: cover;
+    background-attachment: fixed;
+    text-align: center;
+    height: 55rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    color: whitesmoke;
+}
+
+
+/* Merch &amp; Retail Design */
+
+.merch {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 0.4rem;
+  width: 100%;
+  height: 100rem;
+  padding: 3rem 4rem 10rem 4rem;
+}
+
+.merch__header {
+  grid-column: 1/5;
+  text-align: center;
+  margin-top: 5rem;
+  margin-bottom: 2rem;
+}
+
+hr {
+  width: 60%;
+  display: inline-block;
+  text-align: center;
+}
+
+.merch__header &gt; p {
+  width: 60%;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.item {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  box-shadow: 0.2rem 0.4rem 0.5rem rgba(0, 0, 0, 0.4);
+  color: rgb(59, 45, 45);
+  font-size: 3.2rem;
+  font-weight: 400;
+  padding: 1rem;
+}
+
+.item-1 {
+  background-image: linear-gradient(125deg, rgba(138, 132, 131, 0.521),rgba(199, 231, 226, 0.651)), url(./images/grid-1.jpg)
+}
+
+.item-2 {
+  background-image: linear-gradient(
+      125deg,
+      rgba(150, 144, 144, 0.562),
+      rgba(48, 46, 46, 0.384)
+    ),
+    url(./images/grid-2.jpg);
+}
+
+.item-3 {
+  background-image: linear-gradient(
+      125deg,
+      rgba(150, 144, 144, 0.562),
+      rgba(48, 46, 46, 0.384)
+    ),
+    url(./images/grid-3.jpg);
+    grid-column: 4 / 5;
+    grid-row: 2 / 5;
+}
+
+.item-4 {
+  background-image: linear-gradient(
+      125deg,
+      rgba(207, 196, 196, 0.692),
+      rgba(168, 127, 127, 0.26)
+    ),
+    url(./images/grid-4.jpg);
+  grid-column: 2 / 3;
+  grid-row: 4 / 5;
+}
+
+.item-5 {
+  background-image: url(./images/grid-5.jpg);
+  grid-row: 2 / 5;
+}
+
+.item-6 {
+  background-image: url(./images/grid-6.jpg);
+}
+
+.item-7 {
+  background-image: url(./images/grid-7.jpg);
+  grid-column: 3 / 4;
+  grid-row: 3 / 5;
+}
+
+/* Events Section */
+.events {
+  text-align: center;
+  padding: 4rem 2rem 16rem 2rem;
+  width: 100%;
+}
+
+.events__header {
+  display: inline-block;
+  width: 60%;
+}
+
+.events__heading {
+  padding-top: 2rem;
+}
+
+.events__info {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid black;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+.events-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.events__item {
+  background-color: transparent;
+  width: 30rem;
+  height: 38rem;
+  perspective: 1000px;
+}
+
+.events__item:not(:last-child) {
+  margin-right: 3rem;
+}
+
+
+.events__item img {
+  width: 100%;
+}
+
+.events__item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  box-shadow: 0.2rem 0.4rem 0.5rem rgba(0, 0, 0, 0.4);
+  transition: all 0.5s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.events__item:hover .events__item-inner,
+.events__item:focus-within .events__item-inner,
+.events__item:focus .events__item-inner {
+  transform: rotateY(180deg);
+}
+
+.events__item-front, .events__item-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  padding: 0.5rem;
+}
+
+.events__item-front {
+  color: #000;
+  font-size: 2.1rem;
+}
+
+.events__item-front-1 {
+  background: linear-gradient(
+      315deg,
+      rgba(226, 222, 222, 0.692),
+      rgba(97, 90, 90, 0.2)
+    ),
+    url(./images/notes-1.jpg) center;
+  background-size: cover;
+}
+
+.events__item-front-2 {
+  background: linear-gradient(
+      315deg,
+      rgba(226, 222, 222, 0.692),
+      rgba(97, 90, 90, 0.2)
+    ),
+    url(./images/notes-2.jpg) center;
+  background-size: cover;
+}
+
+.events__item-front-3 {
+  background: linear-gradient(
+      315deg,
+      rgba(226, 222, 222, 0.692),
+      rgba(97, 90, 90, 0.2)
+    ),
+    url(./images/notes-3.jpg) center;
+  background-size: cover;
+}
+
+.events__item-front &gt; h3, .events__item-front h4 {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid black;
+  width: 23rem;
+  display: inline-block;
+  margin-bottom: 2rem;
+  text-shadow: 0.2rem 0.3rem 0.4rem rgba(0, 0, 0, 0.4);
+}
+
+.events__item-front &gt; h3 {
+  margin-top: 5rem;
+}
+
+.events__item-front &gt; h4 {
+  margin-top: 2rem;
+}
+
+
+.events__item-back {
+  transform: rotateY(180deg);
+  background-color: rgb(146, 19, 26);
+  color: rgb(255, 255, 255);
+}
+
+.events__item-back &gt; p {
+  margin-top: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+/* About Section */
+.about {
+  width: 100%;
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.about__header {
+  width: 60%;
+  display: inline-block;
+}
+
+#select-more {
+  display: none;
+}
+
+.select {
+  cursor: pointer;
+}
+
+.content {
+  display: none;
+  transition: all 1s ease-in-out;
+  margin-top: 2rem;
+}
+
+input[type=&quot;checkbox&quot;]:checked ~ p.content {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Contact */
+
+.contact {
+  width: 100%;
+  height: 65rem;
+  padding: 5rem 2rem;
+}
+
+.card {
+  position: relative;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70rem;
+  height: 45rem;
+  background-color: linen;
+  box-shadow: 0.2rem 0.4rem 0.5rem rgba(0, 0, 0, 0.4);
+  padding: 4rem;
+  background: linear-gradient(
+      315deg,
+      rgba(175, 111, 111, 0.644),
+      rgba(235, 232, 232, 0.432)
+    ),
+    url(./images/contact.jpg) center;
+  background-size: cover;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.card &gt; h1 {
+  text-align: center;
+  font-size: 3rem;
+  text-shadow: 0.1rem 0.3rem 0.4rem rgba(0, 0, 0, 0.2);
+}
+
+.contact__form label {
+  font-size: 1.7rem;
+}
+
+.contact__form input {
+  margin-bottom: 1rem;
+}
+
+.contact__form textarea {
+  resize: none;
+  font-size: 1.5rem;
+}
+
+.btn-submit {
+  position: absolute;
+  width: 10rem;
+  height: 3.5rem;
+  padding: 0.3rem;
+  border-radius: 2rem;
+  bottom: 2rem;
+  left: 50%;
+  transform: translate(-50%);
+  cursor: pointer;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: none;
+  box-shadow: 0.2rem 0.4rem 0.6rem rgba(0, 0, 0, 0.4);
+  background-color: rgba(112, 105, 106, 0.541);
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-submit:hover {
+  background-color: rgba(124, 118, 119, 0.712);
+}
+
+.btn-submit:active {
+  background-color: rgb(114, 109, 110);
+  box-shadow: 0.1rem 0.2rem 0.3rem rgba(0, 0, 0, 0.3);
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 5rem;
+  padding: 1rem 2rem;
+  background-color: gray;
+}
+
+.socials &gt; ul {
+  display: flex;
+}
+
+.socials &gt; ul &gt; li:not(:last-child) {
+  margin-right: 2rem;
+}
+
+.fab {
+  font-size: 2.5rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.fa-facebook-square:hover {
+  color: blue;
+}
+
+.fa-instagram-square:hover {
+  color: rgb(192, 59, 104);
+}
+
+.fa-twitter-square:hover {
+  color: #1da1f2;
+}
+
+/* Media query */
+
+@media (max-width: 945px) {
+  .design__item {
+    height: 55rem;
+  }
+
+  .design__item &gt; figure {
+    width: 100%;
+    height: 32rem;
+  }
+
+  .design__item img {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav {
+    justify-content: center;
+  }
+
+  .transition {
+    height: 45rem;
+  }
+  .design__item {
+    height: 58rem;
+  }
+}
+
+@media (max-width: 845px) {
+  .design-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .design-wrapper &gt; :nth-child(2) {
+    margin-right: 0;
+  }
+  .design-wrapper &gt; :last-child {
+    margin-top: 2rem;
+  }
+
+  .events {
+    padding-bottom: 8rem;
+  }
+
+  .events-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .events-wrapper &gt; :nth-child(2) {
+    margin-right: 0;
+  }
+  .events-wrapper &gt; :last-child {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 735px) {
+  .card {
+    width: 90%;
+  }
+}
+
+@media (max-width: 690px) {
+
+  .nav &gt; ul {
+    font-size: 1.6rem;
+  }
+
+  .design-wrapper {
+    flex-direction: column;
+  }
+
+  .design-wrapper &gt; :not(:last-child) {
+    margin-right: 0;
+  }
+
+  .design-wrapper &gt; :nth-child(2) {
+    margin-top: 2rem;
+  }
+
+  .transition {
+    height: 35rem;
+  }
+
+  .events-wrapper {
+    flex-direction: column;
+  }
+
+  .events-wrapper &gt; :not(:last-child) {
+    margin-right: 0;
+  }
+
+  .events-wrapper &gt; :nth-child(2) {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .merch {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .item-1 {
+    grid-column: 1/2;
+  }
+
+  .item-3 {
+    grid-column: 2/3;
+    grid-row: 5/7;
+  }
+
+  .item-4 {
+    grid-column: 1/2;
+  }
+
+  .item-5 {
+    grid-column: 1/2;
+    grid-row: 5/7;
+  }
+
+  .item-6 {
+    grid-column: 1/2;
+  }
+
+  .item-7 {
+    grid-column: 2/3;
+  }
+}
+
+@media (max-width: 540px) {
+  .nav &gt; ul {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 490px) {
+
+  .merch {
+    grid-template-columns: repeat(1, 1fr);
+    height: 120rem;
+  }
+
+  .item-1 {
+    grid-column: 1/2;
+  }
+
+  .item-2 {
+    grid-column: 1/2;
+    grid-row: 3/4;
+  }
+
+  .item-3 {
+    grid-column: 1/2;
+    grid-row: 8/10;
+  }
+
+  .item-4 {
+    grid-column: 1/2;
+    grid-row: 4/5;
+  }
+
+  .item-5 {
+    grid-column: 1/2;
+    grid-row: 5/7;
+  }
+
+  .item-6 {
+    grid-column: 1/2;
+    grid-row: 7/8;
+  }
+
+  .item-7 {
+    grid-column: 1/2;
+    grid-row: 10/11;
+  }
+}
+
+@media (max-width: 400px) {
+  .header &gt; h1 {
+    font-size: 8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .merch {
+    height: 140rem;
+  }
+}
+
+@media (max-width: 330px) {
+  .design__item {
+    width: 20rem;
+  }
+
+  .events__item {
+    width: 20rem;
+    height: 40rem;
+  }
+
+  .events__item-front &gt; h3, .events__item-front &gt; h4 {
+    width: 12rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .merch {
+    height: 160rem;
+  }
+}
+
+/* ---------- Fixes and additions ---------- */
+
+.nav &gt; ul { align-items: center; }
+.nav__item { display: inline-block; padding: 0.6rem 0; }
+.nav__item[aria-current] { border-bottom-color: rgb(211, 10, 10); }
+.nav__logo img { display: block; }
+.bag-button { font: inherit; padding: 0.6rem 1.2rem; border: 1px solid #000; background: none; cursor: pointer; white-space: nowrap; }
+.header &gt; h1 { color: whitesmoke; width: 92%; font-size: clamp(5rem, 11vw, 12rem); line-height: 1.2; }
+.header i { font-size: 0.7em; margin: 0 0.15em; }
+.section__info { line-height: 1.5; text-shadow: none; }
+:focus-visible { outline: 3px solid rgb(211, 10, 10); outline-offset: 3px; }
+
+/* Product cards grow to fit their words */
+.design-wrapper { align-items: stretch; }
+.design__item { display: flex; flex-direction: column; align-items: center; height: auto; padding-bottom: 2rem; }
+.design__item &gt; .btn-medium { margin-top: auto; }
+.design__item figure { width: 100%; height: auto; }
+.design__item img { display: block; height: 40rem; object-fit: cover; object-position: top; }
+a.btn-medium { display: inline-block; line-height: 2rem; }
+.store { text-align: center; padding: 6rem 2rem 8rem; }
+.store .design-wrapper { margin-top: 3rem; }
+
+.zoom { cursor: zoom-in; }
+.item { font-weight: 600; }
+.merch { height: auto; grid-auto-rows: auto; grid-template-rows: auto repeat(3, 24rem); }
+.item-1 { grid-area: 2 / 2; }
+.item-2 { grid-area: 2 / 3; }
+.item-6 { grid-area: 3 / 2; }
+.item-5 { grid-column: 1 / 2; }
+.item-3 p, .item-3 { color: #fff; }
+.item-2 { color: #fff; }
+.item-3, .item-2 { text-shadow: 0 1px 4px #000; }
+
+/* Back of the event cards: picture and button always fit */
+.events__item-back &gt; img { height: 17rem; object-fit: cover; }
+.events__item-back &gt; .btn-medium { background-color: #fff; color: #000; }
+.events__item-back &gt; p { margin: 0.8rem 0 1.2rem; }
+.events__item { cursor: pointer; }
+
+/* Contact form */
+.contact { height: auto; padding: 5rem 2rem; }
+.card { position: static; transform: none; margin: 0 auto; height: auto; max-width: 100%; }
+.contact__form input, .contact__form textarea { width: 100%; padding: 0.8rem; font: inherit; margin-bottom: 1rem; }
+.btn-submit { position: static; transform: none; align-self: center; margin-top: 1rem; background-color: #fff; }
+.form-status { min-height: 2.4rem; margin-top: 1rem; text-align: center; font-weight: bold; }
+
+.select { display: inline-block; padding: 1rem; font-weight: bold; }
+#select-more { display: inline-block; position: absolute; opacity: 0; }
+#select-more:focus-visible + .select { outline: 3px solid rgb(211, 10, 10); }
+.content { max-width: 90rem; margin-left: auto; margin-right: auto; line-height: 1.5; }
+.footer { color: #000; background-color: #a9a9a9; }
+
+/* Pop-ups made by script.js */
+dialog { margin: auto; padding: 2rem; border: 0; max-width: min(92vw, 90rem); color: #000; background: #fff; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+dialog img { display: block; max-width: 100%; max-height: 75vh; margin: 0 auto 1.5rem; }
+dialog .btn-medium { width: auto; padding: 0 2rem; line-height: 4rem; }
+.bag-panel { width: 46rem; }
+.bag-panel h2 { font-size: 3rem; }
+.bag-panel li { display: flex; align-items: center; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid #ccc; }
+.bag-panel li span { margin-right: auto; }
+.bag-panel li button { width: 4rem; height: 4rem; font-size: 2rem; cursor: pointer; }
+.bag-panel .buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+/* Fixed backgrounds misbehave on touch screens */
+@media (hover: none) {
+  .header__img, .transition { background-attachment: scroll; }
+}
+
+@media (max-width: 900px) {
+  .nav { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .nav img { margin: 0; }
+  .nav &gt; ul { flex-wrap: wrap; justify-content: center; margin: 0; gap: 0 1.6rem; }
+  .nav__item { margin: 0; }
+}
+
+@media (max-width: 690px) {
+  .design__header, .events__header, .about__header, .merch__header &gt; p { width: 100%; }
+  .design-wrapper { align-items: center; }
+  .nav &gt; ul { font-size: 1.7rem; }
+  .card { width: 100%; padding: 2.5rem 2rem; }
+}
+
+@media (max-width: 640px) {
+  .merch { padding: 3rem 2rem 6rem; grid-template-columns: repeat(2, 1fr); grid-template-rows: auto repeat(5, 18rem); }
+  .merch__header { grid-column: 1 / -1; }
+  .item { font-size: 2.2rem; }
+  .item-1 { grid-area: 2 / 1; }
+  .item-2 { grid-area: 2 / 2; }
+  .item-3 { grid-area: 3 / 2 / 5 / 3; }
+  .item-4 { grid-area: 3 / 1; }
+  .item-5 { grid-area: 4 / 1 / 6 / 2; }
+  .item-6 { grid-area: 6 / 1 / 7 / 3; }
+  .item-7 { grid-area: 5 / 2; }
+  .transition { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+.card &gt; h1 { margin-bottom: 1.5rem; }</pre></details></div></div></section>
 
 <section class="band" id="skills"><div class="in"><h2>Skills this work shows</h2><div class="steps">
 <div><h3>Python</h3><p>pandas, NumPy, Matplotlib, Seaborn, Folium, Basemap, scikit-learn, XGBoost, Jupyter and Google Colab</p></div>
